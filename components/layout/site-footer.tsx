@@ -27,7 +27,7 @@ export function SiteFooter() {
     // En /propuesta (landing de Ads) el footer con links no va: la página trae uno propio.
     <HideOnCampaignRoutes>
       <footer className="bg-cream-100 p-2 sm:p-4">
-        <div data-surface="dark" className="relative isolate overflow-hidden rounded-[24px] bg-[#050607] px-6 pb-8 pt-14 text-white [--ring:#fff] [--surface:#050607] sm:rounded-[32px] sm:px-10 sm:pt-20 lg:flex lg:min-h-[640px] lg:flex-col lg:justify-between lg:px-[112px] lg:pb-10 lg:pt-24">
+        <div data-surface="dark" className="relative isolate overflow-hidden rounded-[24px] bg-[#050607] px-6 pb-[76px] pt-14 sm:pb-8 text-white [--ring:#fff] [--surface:#050607] sm:rounded-[32px] sm:px-10 sm:pt-20 lg:flex lg:min-h-[640px] lg:flex-col lg:justify-between lg:px-[112px] lg:pb-10 lg:pt-24">
           <svg
             aria-hidden="true"
             viewBox="0 0 1073.4 686.976"
@@ -163,9 +163,26 @@ export function SiteFooter() {
 
           <div className="mt-14 flex flex-col gap-5 lg:mt-24">
             <div className="h-px w-full bg-white/14" />
-            <p className="text-[14px] text-white/62">
-              © {year} {site.legalName}. Todos los derechos reservados.
-            </p>
+            <div className="flex flex-col gap-2 text-[14px] text-white/62 lg:flex-row lg:items-center lg:gap-8">
+              <p>
+                © {year} {site.legalName}. Todos los derechos reservados.
+              </p>
+              {/* Firma del estudio que hizo el sitio. Sin nofollow ni noreferrer a propósito:
+                  el enlace transfiere autoridad y la visita se ve como referida.
+                  Va a la izquierda (y con pb extra en mobile) porque el WhatsApp flotante
+                  ocupa la esquina inferior derecha y la taparía. */}
+              <p>
+                Diseño y desarrollo web por{" "}
+                <a
+                  href="https://www.justzigzag.com/"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-semibold text-white/92 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                >
+                  JUSTZIGZAG
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
