@@ -9,7 +9,6 @@ import { FaqSection } from "@/components/ui/faq-section";
 import { ContactForm } from "@/components/contacto/contact-form";
 import { DirectContact } from "@/components/contacto/direct-contact";
 import { HowWeWork } from "@/components/nosotros/how-we-work";
-import { Respaldos } from "@/components/home/respaldos";
 import { ComoEsElCambio } from "@/components/home/como-es-el-cambio";
 import { buildMetadata } from "@/lib/seo";
 import { propuestaFaq } from "@/content/faq";
@@ -105,9 +104,12 @@ export default function PropuestaPage() {
         </Container>
       </Section>
 
-      <Respaldos id="respaldos" />
-
-      <HowWeWork />
+      {/* Respaldos (con "Verificar matrícula") sale de la landing paga hasta que el
+          registro del GCBA muestre la matrícula actualizada (01-12-2026 figura
+          "SIN ACTUALIZAR" y con domicilio viejo). Volver a sumarlo: <Respaldos id="respaldos" />. */}
+      <div id="como-trabajamos" className="scroll-mt-header">
+        <HowWeWork />
+      </div>
 
       <ComoEsElCambio id="cambio" ctaHref={`#${FORM_ID}`} />
 
