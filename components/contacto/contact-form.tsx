@@ -33,13 +33,17 @@ import { cn } from "@/lib/utils";
  * plegados para que el pedido entre arriba del fold; en `full` (/contacto) plegados
  * por debajo de `lg` y abiertos desde `lg`. Con un error en un opcional se abren solos.
  *
+ * `quick` (landing de Ads, /propuesta): solo nombre y teléfono a la vista; email,
+ * barrio, unidades, rol y mensaje van plegados y son opcionales. El servidor aplica
+ * la misma regla (`QUICK_SOURCES` en lib/validations/contact.ts).
+ *
  * Medición: `generate_lead` se emite acá al volver OK. `form_start` lo emite solo la
  * medición mejorada de GA4 (interacciones de formulario) sobre cualquier <form>, así
  * que el formulario tiene que seguir siendo un <form> real con su `id`.
  */
 
 type ContactFormProps = {
-  variant?: "full" | "compact";
+  variant?: "full" | "compact" | "quick";
   source?: FormSource;
   className?: string;
 };
@@ -77,6 +81,8 @@ function describedBy(name: string, error?: string, hasHint = false) {
 }
 
 const OPTIONAL_FIELDS = ["buildingType", "message"] as const;
+/** En `quick` también quedan plegados estos. */
+const QUICK_FOLDED_FIELDS = ["email", "neighborhood", "units", "role"] as const;
 
 /** Mismo corte que `lg` de Tailwind (64rem). */
 const LG_QUERY = "(min-width: 64rem)";
@@ -90,7 +96,8 @@ export function ContactForm({
   const [state, formAction] = useActionState(submitContact, initialState);
   const successRef = useRef<HTMLHeadingElement>(null);
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const compact = variant === "compact";
+  const quick = variant === "quick";
+  const compact = variant !== "full";
   // Origen del lead (sessionStorage). Vacío en SSR y se completa al montar para no
   // desfasar la hidratación.
   const [attribution, setAttribution] = useState("");
@@ -153,8 +160,11 @@ export function ContactForm({
   const errors = state.errors ?? {};
   const values = state.values ?? {};
   const contactError = errors[CONTACT_METHOD_ERROR];
-  const optionalHasError = OPTIONAL_FIELDS.some((f) => errors[f]);
-  const optionalHasValue = OPTIONAL_FIELDS.some((f) => values[f]);
+  const folded: readonly string[] = quick
+    ? [...OPTIONAL_FIELDS, ...QUICK_FOLDED_FIELDS]
+    : OPTIONAL_FIELDS;
+  const optionalHasError = folded.some((f) => errors[f]);
+  const optionalHasValue = folded.some((f) => values[f]);
 
   const optionalFields = (
     <div className="flex flex-col gap-5">
@@ -212,88 +222,111 @@ export function ContactForm({
         />
       </Field>
 
-      {/* Una sola pregunta con dos respuestas posibles: el panel y el "o" evitan que
-          Teléfono y Email se lean como dos obligatorios más. */}
-      <fieldset
-        className="min-w-0"
-        aria-describedby={contactError ? `${CONTACT_METHOD_ERROR}-error` : "contact-hint"}
-      >
-        <legend className="float-left mb-2.5 w-full text-[15px] text-ink-900">
-          ¿Cómo los contactamos?
-          <span aria-hidden="true" className="ml-1">
-            *
-          </span>
-          <span className="text-ink-700" id="contact-hint">
-            {" "}· Con uno alcanza
-          </span>
-        </legend>
-        <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-          <Field
-            label="Teléfono"
-            name="phone"
-            error={errors.phone}
-            labelClassName="sr-only"
-          >
-            <TextInput
-              id="phone"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="Teléfono"
-              defaultValue={values.phone ?? ""}
-              invalid={Boolean(errors.phone || contactError)}
-              aria-describedby={describedBy("phone", errors.phone)}
-            />
-          </Field>
-          <Field
-            label="Email"
-            name="email"
-            error={errors.email}
-            labelClassName="sr-only"
-          >
-            <TextInput
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="Email"
-              defaultValue={values.email ?? ""}
-              invalid={Boolean(errors.email || contactError)}
-              aria-describedby={describedBy("email", errors.email)}
-            />
-          </Field>
-        </div>
-        {contactError ? (
-          <p
-            id={`${CONTACT_METHOD_ERROR}-error`}
-            role="alert"
-            className="mt-3 text-[13.5px] text-danger-700"
-          >
-            {contactError}
-          </p>
-        ) : null}
-      </fieldset>
-
-      <Field
-        label="Barrio del edificio"
-        name="neighborhood"
-        required
-        error={errors.neighborhood}
-      >
-        <TextInput
-          id="neighborhood"
-          name="neighborhood"
-          autoComplete="off"
-          placeholder="Ej.: Villa Devoto"
-          defaultValue={values.neighborhood ?? ""}
-          invalid={Boolean(errors.neighborhood)}
-          aria-describedby={describedBy("neighborhood", errors.neighborhood)}
+      {quick ? (
+        <Field
+          label="Teléfono o WhatsApp"
+          name="phone"
           required
-        />
-      </Field>
+          error={errors.phone ?? contactError}
+        >
+          <TextInput
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="11 5555-5555"
+            defaultValue={values.phone ?? ""}
+            invalid={Boolean(errors.phone || contactError)}
+            aria-describedby={describedBy("phone", errors.phone ?? contactError)}
+          />
+        </Field>
+      ) : (
+        <>
+        {/* Una sola pregunta con dos respuestas posibles: el panel y el "o" evitan que
+            Teléfono y Email se lean como dos obligatorios más. */}
+        <fieldset
+          className="min-w-0"
+          aria-describedby={contactError ? `${CONTACT_METHOD_ERROR}-error` : "contact-hint"}
+        >
+          <legend className="float-left mb-2.5 w-full text-[15px] text-ink-900">
+            ¿Cómo los contactamos?
+            <span aria-hidden="true" className="ml-1">
+              *
+            </span>
+            <span className="text-ink-700" id="contact-hint">
+              {" "}· Con uno alcanza
+            </span>
+          </legend>
+          <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+            <Field
+              label="Teléfono"
+              name="phone"
+              error={errors.phone}
+              labelClassName="sr-only"
+            >
+              <TextInput
+                id="phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="Teléfono"
+                defaultValue={values.phone ?? ""}
+                invalid={Boolean(errors.phone || contactError)}
+                aria-describedby={describedBy("phone", errors.phone)}
+              />
+            </Field>
+            <Field
+              label="Email"
+              name="email"
+              error={errors.email}
+              labelClassName="sr-only"
+            >
+              <TextInput
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="Email"
+                defaultValue={values.email ?? ""}
+                invalid={Boolean(errors.email || contactError)}
+                aria-describedby={describedBy("email", errors.email)}
+              />
+            </Field>
+          </div>
+          {contactError ? (
+            <p
+              id={`${CONTACT_METHOD_ERROR}-error`}
+              role="alert"
+              className="mt-3 text-[13.5px] text-danger-700"
+            >
+              {contactError}
+            </p>
+          ) : null}
+        </fieldset>
 
-      <QualificationFields errors={errors} values={values} />
+        <Field
+          label="Barrio del edificio"
+          name="neighborhood"
+          required
+          error={errors.neighborhood}
+        >
+          <TextInput
+            id="neighborhood"
+            name="neighborhood"
+            autoComplete="off"
+            placeholder="Ej.: Villa Devoto"
+            defaultValue={values.neighborhood ?? ""}
+            invalid={Boolean(errors.neighborhood)}
+            aria-describedby={describedBy("neighborhood", errors.neighborhood)}
+            required
+          />
+        </Field>
+
+        <QualificationFields errors={errors} values={values} />
+        </>
+      )}
 
       {/* Opcionales plegados: siempre en `compact`; en `full`, solo por debajo de `lg`.
           Desde `lg` el <details> se abre (CSS para el primer pintado, efecto para el
@@ -354,6 +387,34 @@ export function ContactForm({
             !compact && "lg:border-t-0 lg:px-0 lg:pb-0 lg:pt-5",
           )}
         >
+          {quick ? (
+            <div className="mb-5 flex flex-col gap-5">
+              <Field label="Email" name="email" error={errors.email}>
+                <TextInput
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="nombre@ejemplo.com"
+                  defaultValue={values.email ?? ""}
+                  invalid={Boolean(errors.email)}
+                  aria-describedby={describedBy("email", errors.email)}
+                />
+              </Field>
+              <Field label="Barrio del edificio" name="neighborhood" error={errors.neighborhood}>
+                <TextInput
+                  id="neighborhood"
+                  name="neighborhood"
+                  autoComplete="off"
+                  placeholder="Ej.: Belgrano"
+                  defaultValue={values.neighborhood ?? ""}
+                  invalid={Boolean(errors.neighborhood)}
+                  aria-describedby={describedBy("neighborhood", errors.neighborhood)}
+                />
+              </Field>
+              <QualificationFields errors={errors} values={values} optional />
+            </div>
+          ) : null}
           {optionalFields}
         </div>
       </details>
@@ -368,7 +429,15 @@ export function ContactForm({
       ) : null}
 
       <div className="flex flex-col gap-4 pt-1">
-        <SubmitButton label={compact ? "Solicitar propuesta sin cargo" : "Enviar consulta"} />
+        <SubmitButton
+          label={
+            quick
+              ? "Quiero que me contacten"
+              : compact
+                ? "Solicitar propuesta sin cargo"
+                : "Enviar consulta"
+          }
+        />
         <p className="text-center text-[14px] text-ink-700">{site.hours.responseNote}</p>
       </div>
     </form>

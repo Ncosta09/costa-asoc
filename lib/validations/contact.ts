@@ -17,7 +17,8 @@ export const unitRangeLabels: Record<UnitRange, string> = {
 };
 
 /** "31 a 60 unidades" / "Unidades: no sabe", para el asunto y el mail. */
-export function describeUnits(units: UnitRange): string {
+export function describeUnits(units: UnitRange | undefined): string {
+  if (!units) return "Unidades: sin dato";
   return units === "no_se" ? "Unidades: no sabe" : `${unitRangeLabels[units]} unidades`;
 }
 
@@ -55,6 +56,12 @@ export const callTimeLabels: Record<(typeof callTimes)[number], string> = {
 export const formSources = ["contacto", "home", "propuesta", "servicios", "propuesta-llamada"] as const;
 export type FormSource = (typeof formSources)[number];
 export const CALLBACK_SOURCE = "propuesta-llamada" satisfies FormSource;
+/**
+ * Formulario corto (landing de Ads): solo nombre y un medio de contacto. Barrio,
+ * unidades y rol pasan a opcionales. Diciembre 2026: en un mes de Ads no entró ni un
+ * formulario largo y casi todos los contactos eran clicks a WhatsApp sin verificar.
+ */
+export const QUICK_SOURCES: readonly FormSource[] = ["propuesta"];
 
 // FormData manda "" en los campos que no se completaron. Para los opcionales,
 // vacío (o solo espacios) es "no lo dijeron", no un valor inválido.
@@ -109,23 +116,15 @@ export const contactSchema = z
         .regex(/^[^\r\n]*$/, "Revisen el dato")
         .optional(),
     ),
+    // Opcionales en el schema: los exige `validateContact` según el formulario
+    // (el corto de /propuesta no los pide).
     units: z.preprocess(
       blankToUndefined,
-      z.enum(unitRanges, {
-        errorMap: (issue, ctx) =>
-          issue.code === "invalid_type" && ctx.data === undefined
-            ? { message: "Indiquen cuántas unidades tiene el edificio" }
-            : { message: pick },
-      }),
+      z.enum(unitRanges, { errorMap: () => ({ message: pick }) }).optional(),
     ),
     role: z.preprocess(
       blankToUndefined,
-      z.enum(roles, {
-        errorMap: (issue, ctx) =>
-          issue.code === "invalid_type" && ctx.data === undefined
-            ? { message: "Indiquen quiénes son" }
-            : { message: pick },
-      }),
+      z.enum(roles, { errorMap: () => ({ message: pick }) }).optional(),
     ),
     callTime: z.preprocess(
       blankToUndefined,
@@ -182,11 +181,22 @@ export function validateContact(raw: Record<string, unknown>):
     // Pedido de llamada: sin teléfono no hay pedido.
     if (phone === undefined) errors.phone = callbackPhoneMessage;
   } else {
-    if (blankToUndefined(raw.neighborhood) === undefined && !errors.neighborhood) {
+    const quick = QUICK_SOURCES.includes(raw.source as FormSource);
+    if (!quick && blankToUndefined(raw.neighborhood) === undefined && !errors.neighborhood) {
       errors.neighborhood = "Indiquen el barrio";
     }
     if (phone === undefined && email === undefined) {
       errors[CONTACT_METHOD_ERROR] = contactMethodMessage;
+    }
+  }
+
+  // Unidades y rol: obligatorios salvo en el formulario corto.
+  if (!QUICK_SOURCES.includes(raw.source as FormSource)) {
+    if (blankToUndefined(raw.units) === undefined && !errors.units) {
+      errors.units = "Indiquen cuántas unidades tiene el edificio";
+    }
+    if (blankToUndefined(raw.role) === undefined && !errors.role) {
+      errors.role = "Indiquen quiénes son";
     }
   }
 

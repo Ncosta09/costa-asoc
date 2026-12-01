@@ -9,6 +9,8 @@ import { FaqSection } from "@/components/ui/faq-section";
 import { ContactForm } from "@/components/contacto/contact-form";
 import { DirectContact } from "@/components/contacto/direct-contact";
 import { HowWeWork } from "@/components/nosotros/how-we-work";
+import { Respaldos } from "@/components/home/respaldos";
+import { ComoEsElCambio } from "@/components/home/como-es-el-cambio";
 import { buildMetadata } from "@/lib/seo";
 import { propuestaFaq } from "@/content/faq";
 import { site } from "@/content/site";
@@ -63,7 +65,7 @@ export default function PropuestaPage() {
             </div>
 
             <div className="lg:col-span-7 lg:row-start-2 lg:max-w-[30rem]">
-              <DirectContact callbackFallbackHref={`#${FORM_ID}`} />
+              <DirectContact />
             </div>
 
             <div
@@ -72,7 +74,7 @@ export default function PropuestaPage() {
             >
               <div className="card p-6 sm:p-10">
                 <h2 className="font-display text-[1.4rem] leading-tight tracking-[-0.03em] text-navy-900 sm:text-[1.6rem]">
-                  Pidan una propuesta sin cargo
+                  Déjennos un teléfono y los llamamos
                 </h2>
                 <p className="mt-2 flex items-start gap-2 text-[14px] leading-snug text-ink-700">
                   <ShieldCheck
@@ -80,9 +82,9 @@ export default function PropuestaPage() {
                     strokeWidth={1.75}
                     className="mt-px h-4 w-4 shrink-0 text-terra-700"
                   />
-                  Período de evaluación sin penalidades.
+                  Propuesta sin cargo. Período de evaluación sin penalidades.
                 </p>
-                <ContactForm variant="compact" source="propuesta" className="mt-5" />
+                <ContactForm variant="quick" source="propuesta" className="mt-5" />
               </div>
             </div>
 
@@ -103,7 +105,11 @@ export default function PropuestaPage() {
         </Container>
       </Section>
 
+      <Respaldos id="respaldos" />
+
       <HowWeWork />
+
+      <ComoEsElCambio id="cambio" ctaHref={`#${FORM_ID}`} />
 
       <FaqSection
         items={propuestaFaq}

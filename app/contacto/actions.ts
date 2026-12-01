@@ -99,11 +99,16 @@ export async function submitContact(
   try {
     const resend = getResend();
     // Unidades y rol en el asunto: es lo primero que se quiere saber del lead.
-    const qualification = `${describeUnits(data.units)} · ${roleLabels[data.role]}`;
+    const qualification = [
+      data.units ? describeUnits(data.units) : null,
+      data.role ? roleLabels[data.role] : null,
+    ]
+      .filter(Boolean)
+      .join(" · ") || "sin calificar";
     const subject =
       data.source === CALLBACK_SOURCE
         ? `Pedido de llamada: ${data.name} · ${qualification}`
-        : `Consulta web: ${data.name} (${data.neighborhood}) · ${qualification}${
+        : `Consulta web: ${data.name}${data.neighborhood ? ` (${data.neighborhood})` : ""} · ${qualification}${
             data.source === "contacto" ? "" : ` · desde /${data.source}`
           }`;
     const { error } = await resend.emails.send({

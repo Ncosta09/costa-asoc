@@ -35,8 +35,8 @@ export function ContactEmail({ data, attribution = {} }: Props) {
   // falta preguntar. Unidades y rol (obligatorios) van arriba, destacados.
   const empty = "Sin dato";
   const qualification: Array<[string, string]> = [
-    ["Unidades del edificio", unitRangeLabels[data.units]],
-    ["Quién consulta", roleLabels[data.role]],
+    ["Unidades del edificio", data.units ? unitRangeLabels[data.units] : empty],
+    ["Quién consulta", data.role ? roleLabels[data.role] : empty],
   ];
   const fields: Array<[string, string]> = isCallback
     ? [

@@ -180,11 +180,13 @@ type QualificationFieldsProps = {
   values: Record<string, string>;
   /** Prefijo de ids cuando hay más de un formulario en la página. */
   idPrefix?: string;
+  /** Formulario corto: los dos selects son opcionales. */
+  optional?: boolean;
   className?: string;
 };
 
 /**
- * Unidades del edificio y quién consulta: obligatorios en todos los formularios.
+ * Unidades del edificio y quién consulta: obligatorios salvo en el formulario corto.
  * Dos selects en una fila desde `sm`. Cada campo es un subgrid de 3 filas (etiqueta,
  * control, error): si una etiqueta ocupa dos líneas, los dos selects siguen alineados.
  */
@@ -192,6 +194,7 @@ export function QualificationFields({
   errors,
   values,
   idPrefix = "",
+  optional = false,
   className,
 }: QualificationFieldsProps) {
   const unitsId = `${idPrefix}units`;
@@ -204,19 +207,19 @@ export function QualificationFields({
         label="Cantidad de unidades"
         name="units"
         id={unitsId}
-        required
+        required={!optional}
         error={errors.units}
         className={subgridField}
       >
         <Select
           id={unitsId}
           name="units"
-          required
+          required={!optional}
           defaultValue={values.units ?? ""}
           invalid={Boolean(errors.units)}
           aria-describedby={errors.units ? `${unitsId}-error` : undefined}
         >
-          <option value="" disabled>
+          <option value="" disabled={!optional}>
             Seleccionar…
           </option>
           {unitRanges.map((value) => (
@@ -230,19 +233,19 @@ export function QualificationFields({
         label="Ustedes son"
         name="role"
         id={roleId}
-        required
+        required={!optional}
         error={errors.role}
         className={subgridField}
       >
         <Select
           id={roleId}
           name="role"
-          required
+          required={!optional}
           defaultValue={values.role ?? ""}
           invalid={Boolean(errors.role)}
           aria-describedby={errors.role ? `${roleId}-error` : undefined}
         >
-          <option value="" disabled>
+          <option value="" disabled={!optional}>
             Seleccionar…
           </option>
           {roles.map((value) => (

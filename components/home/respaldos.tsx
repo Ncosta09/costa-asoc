@@ -43,9 +43,9 @@ const items = [
   },
 ];
 
-export function Respaldos() {
+export function Respaldos({ id }: { id?: string } = {}) {
   return (
-    <section data-surface="dark" className="bg-navy-900 py-20 text-white [--ring:#fff] [--surface:var(--color-navy-900)] sm:py-24 lg:py-[120px]">
+    <section id={id} data-surface="dark" className="scroll-mt-header bg-navy-900 py-20 text-white [--ring:#fff] [--surface:var(--color-navy-900)] sm:py-24 lg:py-[120px]">
       <Container className="xl:max-w-[80rem]">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">

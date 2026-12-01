@@ -14,9 +14,16 @@ const icons = [Users, ClipboardList, ShieldCheck, ChartColumn];
  * Línea de tiempo vertical. Desktop: línea al centro y tarjetas alternadas a cada lado
  * (impares a la derecha, como en Figma). Mobile: línea a la izquierda, tarjetas a la derecha.
  */
-export function ComoEsElCambio() {
+export function ComoEsElCambio({
+  id,
+  ctaHref = "/contacto",
+}: {
+  id?: string;
+  /** En la landing de Ads apunta al formulario de la misma página. */
+  ctaHref?: string;
+} = {}) {
   return (
-    <section className="bg-cream-100 py-20 sm:py-24 lg:py-[120px]">
+    <section id={id} className="scroll-mt-header bg-cream-100 py-20 sm:py-24 lg:py-[120px]">
       <Container className="xl:max-w-[80rem]">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
@@ -86,7 +93,7 @@ export function ComoEsElCambio() {
         </ol>
 
         <div className="mt-12 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:mt-14">
-          <Button href="/contacto" variant="primary" size="lg">
+          <Button href={ctaHref} variant="primary" size="lg">
             Solicitar propuesta sin cargo
             <ArrowRight aria-hidden="true" strokeWidth={2} className="h-[18px] w-[18px]" />
           </Button>
