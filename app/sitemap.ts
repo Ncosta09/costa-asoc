@@ -13,7 +13,6 @@ import { getAllPosts, lastModified } from "@/lib/blog";
  * Sin `changeFrequency` ni `priority`: Google los ignora y solo mira `lastmod`.
  */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-11-23",
   "/servicios": "2026-09-23",
   "/nosotros": "2026-07-10",
   // (bumpear al editar el contenido de la página, no en cada deploy)
@@ -28,6 +27,11 @@ const STATIC_LASTMOD: Record<string, string> = {
   "/administracion-de-consorcios-palermo": "2026-10-30",
   "/administracion-de-consorcios-recoleta": "2026-10-30",
   "/administracion-de-consorcios-villa-urquiza": "2026-10-30",
+  "/administracion-de-consorcios-nunez": "2026-11-30",
+  "/administracion-de-consorcios-colegiales": "2026-11-30",
+  "/administracion-de-consorcios-puerto-madero": "2026-11-30",
+  "/administracion-de-consorcios-microcentro": "2026-11-30",
+  "/": "2026-11-30",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

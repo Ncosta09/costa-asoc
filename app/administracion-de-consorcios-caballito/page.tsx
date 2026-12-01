@@ -154,8 +154,8 @@ const barrioFacts = [
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <>
-      <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
         {title}
       </h2>
     </>
@@ -188,10 +188,10 @@ export default function CaballitoPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Caballito · Comuna 6 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Caballito
               </h1>
               <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -236,7 +236,7 @@ export default function CaballitoPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/avenida-rivadavia-emilio-mitre-caballito.jpg"
                   alt="Avenida Rivadavia con edificios de departamentos en altura en la esquina de Emilio Mitre"
@@ -368,18 +368,18 @@ export default function CaballitoPage() {
                   .
                 </p>
 
-                <div className="mt-10 w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
+                <div className="mt-10 w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-[15px]">
-                      <caption className="mb-4 text-left text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                      <caption className="mb-4 text-left eyebrow">
                         Qué tiene que mostrar la liquidación sobre el personal
                       </caption>
                       <thead className="border-b border-cream-300">
                         <tr>
-                          <th scope="col" className="py-2.5 pr-3 font-display text-[14px] font-semibold tracking-tight text-navy-900">
+                          <th scope="col" className="py-2.5 pr-3 font-display text-[14px] font-semibold tracking-[-0.03em] text-navy-900">
                             Dato exigido
                           </th>
-                          <th scope="col" className="py-2.5 pl-3 font-display text-[14px] font-semibold tracking-tight text-navy-900">
+                          <th scope="col" className="py-2.5 pl-3 font-display text-[14px] font-semibold tracking-[-0.03em] text-navy-900">
                             Para qué le sirve al consejo
                           </th>
                         </tr>
@@ -405,8 +405,8 @@ export default function CaballitoPage() {
               </div>
 
               <aside className="lg:col-span-5">
-                <div className="w-full rounded-2xl border border-cream-300 p-7">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] border border-cream-300 p-7">
+                  <p className="eyebrow">
                     Quién decide qué
                   </p>
                   <dl className="mt-5 space-y-5">
@@ -506,7 +506,7 @@ export default function CaballitoPage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Caballito en Google Maps"
                     src="https://www.google.com/maps?q=Caballito,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -567,8 +567,8 @@ export default function CaballitoPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
-                  <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full card p-7">
+                  <p className="flex items-center gap-2 eyebrow">
                     <Landmark aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
                     Dónde estamos
                   </p>
@@ -613,15 +613,15 @@ export default function CaballitoPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Su edificio en Caballito tiene encargado?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Compártannos una expensa reciente, con la hoja del personal si la
                   tienen. La leemos con ustedes, marcamos qué datos faltan según la Ley
                   941 y les proponemos cómo administraríamos el consorcio, sin costo.

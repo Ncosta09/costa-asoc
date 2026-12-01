@@ -7,7 +7,7 @@ const embedSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&
 
 export function ContactMap() {
   return (
-    <div className="relative isolate z-0 h-[280px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[320px]">
+    <div className="relative isolate z-0 h-[280px] w-full overflow-hidden rounded-[20px] bg-cream-200 sm:h-[320px]">
       <iframe
         title={`Ubicación de ${site.name} en Google Maps: ${site.address.street}, ${site.address.city}`}
         src={embedSrc}

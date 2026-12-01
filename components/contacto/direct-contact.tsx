@@ -19,11 +19,11 @@ import { cn } from "@/lib/utils";
 const MENSAJE = "Hola, escribo por la administración de nuestro consorcio.";
 
 const base =
-  "inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-md px-4 text-[15px] font-medium tracking-[-0.005em] transition-[background-color,color,transform] duration-200 ease-[var(--ease-out-soft)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface,var(--color-cream-50))] focus-visible:ring-[var(--ring,var(--color-navy-900))]";
+  "inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full px-4 text-[16px] font-semibold transition-[background-color,color,transform] duration-200 ease-[var(--ease-out-soft)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface,var(--color-cream-50))] focus-visible:ring-[var(--ring,var(--color-navy-900))]";
 
 const tones = {
-  light: "bg-navy-900 text-cream-50 hover:bg-navy-800",
-  dark: "bg-cream-50 text-navy-900 hover:bg-cream-100",
+  light: "bg-navy-900 text-sky-100 hover:bg-navy-700",
+  dark: "bg-navy-200 text-navy-900 hover:bg-white",
 } as const;
 
 type DirectContactProps = {

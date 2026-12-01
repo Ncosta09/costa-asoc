@@ -134,10 +134,10 @@ export default function VillaDelParquePage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Villa del Parque · Comuna 11 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Villa del Parque
               </h1>
               <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -184,7 +184,7 @@ export default function VillaDelParquePage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/villa-del-parque-otonio.jpg"
                   alt="Calle arbolada de Villa del Parque en otoño, con la vereda cubierta de hojas y edificios bajos"
@@ -208,10 +208,10 @@ export default function VillaDelParquePage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 El barrio por dentro
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Tres tipos de consorcio en el mismo barrio
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -251,14 +251,14 @@ export default function VillaDelParquePage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   <CalendarClock aria-hidden="true"
                     strokeWidth={1.75}
                     className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-terra-700"
                   />
                   Edificios recién estrenados
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Si su edificio es nuevo, la primera asamblea tiene fecha
                 </h2>
                 <p className="mt-6 max-w-[62ch] text-[16.5px] leading-relaxed text-ink-700">
@@ -305,8 +305,8 @@ export default function VillaDelParquePage() {
               </div>
 
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
+                  <p className="eyebrow">
                     <ClipboardCheck aria-hidden="true"
                       strokeWidth={1.75}
                       className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-terra-700"
@@ -353,10 +353,10 @@ export default function VillaDelParquePage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   La zona
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   El barrio, con nombre de calles
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -378,7 +378,7 @@ export default function VillaDelParquePage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Villa del Parque en Google Maps"
                     src="https://www.google.com/maps?q=Villa+del+Parque,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -403,10 +403,10 @@ export default function VillaDelParquePage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El servicio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   La administración completa, llevada por contadores
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -441,8 +441,8 @@ export default function VillaDelParquePage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
+                  <p className="eyebrow">
                     La oficina
                   </p>
                   <p className="mt-3 font-display text-[1.3rem] leading-snug text-navy-900">
@@ -479,15 +479,15 @@ export default function VillaDelParquePage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Su edificio está en Villa del Parque?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Cuéntennos cómo es el edificio: si es obra nueva, un PH de pocas
                   unidades o un edificio con encargado. Revisamos la liquidación actual
                   y armamos la propuesta a medida, sin cargo.

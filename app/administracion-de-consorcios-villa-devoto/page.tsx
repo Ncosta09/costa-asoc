@@ -117,10 +117,10 @@ export default function VillaDevotoPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="max-w-[64ch] lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+            <p className="eyebrow">
               Villa Devoto · CABA
             </p>
-            <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+            <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
               Administración de consorcios en Villa Devoto
             </h1>
             <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -165,7 +165,7 @@ export default function VillaDevotoPage() {
           </div>
 
           <figure className="lg:col-span-5">
-            <div className="overflow-hidden rounded-lg border border-cream-300">
+            <div className="overflow-hidden rounded-[20px] border border-cream-300">
               <Image
                 src="/zonas/plaza-arenales-villa-devoto.jpg"
                 alt="Esquina de la Plaza Arenales, en el corazón de Villa Devoto, con sus árboles y veredas"
@@ -189,10 +189,10 @@ export default function VillaDevotoPage() {
         <Container>
           <Reveal>
             <div className="max-w-[58ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Cercanía real
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Qué cambia cuando el administrador está en el barrio
               </h2>
             </div>
@@ -225,11 +225,11 @@ export default function VillaDevotoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   <Trees aria-hidden="true" strokeWidth={1.75} className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-terra-700" />
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Un barrio que conocemos caminando
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -246,7 +246,7 @@ export default function VillaDevotoPage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Villa Devoto en Google Maps"
                     src="https://www.google.com/maps?q=Villa+Devoto,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -270,10 +270,10 @@ export default function VillaDevotoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El servicio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   La administración completa, llevada por contadores
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -304,8 +304,8 @@ export default function VillaDevotoPage() {
 
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
+                  <p className="eyebrow">
                     La oficina
                   </p>
                   <p className="mt-3 font-display text-[1.3rem] leading-snug text-navy-900">
@@ -342,15 +342,15 @@ export default function VillaDevotoPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Su edificio está en Villa Devoto o alrededores?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Cuéntennos cómo es el edificio y qué los tiene disconformes de la
                   administración actual. La propuesta se arma a medida y sin cargo.
                 </p>

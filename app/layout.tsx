@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SkipToContent } from "@/components/layout/skip-to-content";
@@ -13,20 +13,13 @@ import "./globals.css";
 
 // subsets: solo "latin". Medido el 2026-09-18 sobre el HTML servido: cero
 // caracteres por encima de U+00FF en todo el sitio (el español rioplatense
-// entero, tildes y ñ incluidas, vive en "latin"). `latin-ext` sumaba 119 KB
-// de woff2 que next/font precarga igual, porque el preload ignora el unicode-range.
-const fraunces = Fraunces({
+// entero, tildes y ñ incluidas, vive en "latin"). `latin-ext` sumaba peso que
+// next/font precarga igual, porque el preload ignora el unicode-range.
+// Manrope (rediseño 2026-11): variable, una sola familia para titulares y texto.
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-fraunces",
-  // Solo opsz: SOFT no se setea en ningún lado, así que el eje solo engordaba el archivo.
-  axes: ["opsz"],
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geist",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -46,15 +39,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFAF7",
+  themeColor: "#122750",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.language} className={`${fraunces.variable} ${geist.variable}`}>
-      <body className="min-h-[100dvh] bg-cream-50 text-ink-900 antialiased">
+    <html lang={site.language} className={manrope.variable}>
+      <body className="min-h-[100dvh] bg-cream-100 text-ink-900 antialiased">
         <SkipToContent />
         <SiteHeader />
         <main id="main-content" className="relative">

@@ -21,10 +21,10 @@ export default function NotFound() {
     <Section spacing="tight" className="pt-24 sm:pt-28">
       <Container>
         <div className="max-w-[60ch]">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+          <p className="eyebrow">
             Error 404
           </p>
-          <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+          <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
             No encontramos esta página
           </h1>
           <p className="mt-6 text-[17px] leading-relaxed text-ink-700">

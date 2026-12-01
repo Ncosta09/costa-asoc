@@ -45,15 +45,15 @@ export default function NosotrosPage() {
       <AccountingEdge />
       <HowWeWork />
 
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Conozcamos el edificio en una primera reunión
                 </h2>
-                <p className="mt-5 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-5 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Sin compromiso. Llevamos un diagnóstico inicial al consejo y
                   presentamos una propuesta a medida.
                 </p>

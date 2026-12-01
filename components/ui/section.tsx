@@ -32,6 +32,8 @@ export function Section({
 }: SectionProps) {
   return (
     <section
+      // El WhatsApp flotante lee `data-surface` para invertirse sobre fondos oscuros.
+      data-surface={tone === "ink" || tone === "navy" ? "dark" : undefined}
       className={cn("relative scroll-mt-header", spacings[spacing], tones[tone], className)}
       {...props}
     />

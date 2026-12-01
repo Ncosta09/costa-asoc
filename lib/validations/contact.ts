@@ -52,7 +52,7 @@ export const callTimeLabels: Record<(typeof callTimes)[number], string> = {
 // Desde qué página llegó la consulta. Va en el asunto del mail y como `form_source`
 // de `lead_srv` para saber si el lead vino de la landing de Ads (/propuesta) o del
 // orgánico. `propuesta-llamada` es el "Prefiero que me llamen" de /propuesta.
-export const formSources = ["contacto", "propuesta", "servicios", "propuesta-llamada"] as const;
+export const formSources = ["contacto", "home", "propuesta", "servicios", "propuesta-llamada"] as const;
 export type FormSource = (typeof formSources)[number];
 export const CALLBACK_SOURCE = "propuesta-llamada" satisfies FormSource;
 

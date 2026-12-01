@@ -115,11 +115,11 @@ export default async function BlogPostPage({
 
           <header className="mt-8 border-b border-cream-200 pb-8">
             {post.tags[0] ? (
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 {post.tags[0]}
               </p>
             ) : null}
-            <h1 className="mt-3 font-display text-[2.1rem] leading-[1.08] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.9rem]">
+            <h1 className="mt-3 font-display text-[2.1rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.9rem]">
               {post.title}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] text-ink-700">
@@ -160,7 +160,7 @@ export default async function BlogPostPage({
           </div>
 
           <footer className="mt-14 rounded-2xl border border-cream-200 bg-cream-100/60 p-8 sm:p-10">
-            <h2 className="font-display text-[1.4rem] leading-tight tracking-tight text-navy-900">
+            <h2 className="font-display text-[1.4rem] leading-tight tracking-[-0.03em] text-navy-900">
               ¿Quieren que revisemos su consorcio?
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15.5px] leading-relaxed text-ink-700">

@@ -23,13 +23,13 @@ function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">)
 export const mdxComponents: MDXComponents = {
   h2: (p) => (
     <h2
-      className="mt-14 mb-4 scroll-mt-header font-display text-[1.6rem] leading-tight tracking-tight text-balance text-navy-900 sm:text-[2rem]"
+      className="mt-14 mb-4 scroll-mt-header font-display text-[1.6rem] leading-tight tracking-[-0.03em] text-balance text-navy-900 sm:text-[2rem]"
       {...p}
     />
   ),
   h3: (p) => (
     <h3
-      className="mt-10 mb-3 font-display text-[1.25rem] leading-tight tracking-tight text-navy-900 sm:text-[1.4rem]"
+      className="mt-10 mb-3 font-display text-[1.25rem] leading-tight tracking-[-0.03em] text-navy-900 sm:text-[1.4rem]"
       {...p}
     />
   ),
@@ -53,7 +53,7 @@ export const mdxComponents: MDXComponents = {
   ),
   thead: (p) => <thead className="border-b border-cream-300" {...p} />,
   th: (p) => (
-    <th className="px-3 py-2.5 font-display text-[14px] font-semibold tracking-tight text-navy-900" {...p} />
+    <th className="px-3 py-2.5 font-display text-[14px] font-semibold tracking-[-0.03em] text-navy-900" {...p} />
   ),
   td: (p) => (
     <td className="border-b border-cream-200 px-3 py-2.5 align-top leading-relaxed text-ink-700" {...p} />

@@ -50,10 +50,10 @@ export default function PropuestaPage() {
               credenciales. En desktop el formulario sube a la columna derecha. */}
           <div className="grid grid-cols-1 gap-x-16 gap-y-7 lg:grid-cols-12 lg:gap-y-8">
             <div className="lg:col-span-7 lg:row-start-1 lg:pt-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-terra-700 sm:text-xs">
+              <p className="eyebrow">
                 Estudio contable · Desde {site.founded}
               </p>
-              <h1 className="font-display text-[2.05rem] leading-[1.06] tracking-[-0.025em] text-balance text-navy-900 mt-2 sm:mt-3 sm:text-[3rem] lg:text-[3.5rem]">
+              <h1 className="font-display text-[2.05rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 mt-2 sm:mt-3 sm:text-[3rem] lg:text-[3.5rem]">
                 Administración de consorcios en CABA, con Contadores Públicos al frente
               </h1>
               <p className="mt-4 max-w-[54ch] text-pretty text-[16.5px] leading-relaxed text-ink-800 sm:mt-6 sm:text-[18px]">
@@ -70,8 +70,8 @@ export default function PropuestaPage() {
               id={FORM_ID}
               className="scroll-mt-header lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1"
             >
-              <div className="rounded-xl border border-cream-300 bg-cream-50 p-5 shadow-card sm:p-8">
-                <h2 className="font-display text-[1.4rem] leading-tight tracking-tight text-navy-900 sm:text-[1.6rem]">
+              <div className="card p-6 sm:p-10">
+                <h2 className="font-display text-[1.4rem] leading-tight tracking-[-0.03em] text-navy-900 sm:text-[1.6rem]">
                   Pidan una propuesta sin cargo
                 </h2>
                 <p className="mt-2 flex items-start gap-2 text-[14px] leading-snug text-ink-700">
@@ -111,22 +111,22 @@ export default function PropuestaPage() {
         tone="default"
       />
 
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Hablemos del edificio
                 </h2>
-                <p className="mt-4 max-w-[54ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[54ch] text-[16.5px] leading-relaxed text-ink-700">
                   Una primera reunión sin compromiso para conocer el consorcio y armar
                   una propuesta a medida. {site.hours.responseNote}
                 </p>
-                <AttendedBy tone="dark" className="mt-8" />
+                <AttendedBy className="mt-8" />
               </div>
               <div className="flex flex-col gap-4 lg:col-span-5">
-                <DirectContact tone="dark" />
+                <DirectContact />
                 <Button
                   href={`#${FORM_ID}`}
                   variant="primary"

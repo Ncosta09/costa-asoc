@@ -212,10 +212,10 @@ export default function BelgranoPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Belgrano · Comuna 13 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Belgrano
               </h1>
               <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -261,7 +261,7 @@ export default function BelgranoPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/barrancas-de-belgrano.jpg"
                   alt="Torres de departamentos asomando entre los árboles de las Barrancas de Belgrano"
@@ -287,10 +287,10 @@ export default function BelgranoPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Un barrio, varios edificios
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Dos Belgranos, la misma pregunta: en qué se gasta
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -339,10 +339,10 @@ export default function BelgranoPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Auditoría y control de gestión
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Lo que la asamblea puede exigirle a quien administra
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -400,8 +400,8 @@ export default function BelgranoPage() {
               </div>
 
               <div className="lg:col-span-8">
-                <div className="rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300 sm:p-9">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300 sm:p-9">
+                  <p className="eyebrow">
                     Qué tiene que traer cada liquidación (Ley 941, art. 10)
                   </p>
                   <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -441,10 +441,10 @@ export default function BelgranoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   La torre con servicios
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Seguros, contratistas y fondo de reserva
                 </h2>
               </div>
@@ -462,7 +462,7 @@ export default function BelgranoPage() {
           <Reveal delay={0.08}>
             <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
               {frentesTorre.map((f) => (
-                <article key={f.titulo} className="flex flex-col rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
+                <article key={f.titulo} className="flex flex-col card p-7">
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cream-100 ring-1 ring-cream-300">
                       <f.icon aria-hidden="true" strokeWidth={1.75} className="h-5 w-5 text-terra-700" />
@@ -500,10 +500,10 @@ export default function BelgranoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Del Camino Real a la Avenida Cabildo
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -525,7 +525,7 @@ export default function BelgranoPage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Belgrano en Google Maps"
                     src="https://www.google.com/maps?q=Belgrano,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -550,10 +550,10 @@ export default function BelgranoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Cómo trabajamos
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Una administración pensada para ser revisada
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -587,8 +587,8 @@ export default function BelgranoPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full card p-7">
+                  <p className="eyebrow">
                     Dónde estamos
                   </p>
                   <p className="mt-3 font-display text-[1.3rem] leading-snug text-navy-900">
@@ -631,15 +631,15 @@ export default function BelgranoPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿El consejo quiere entender cada renglón de la torre?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Envíennos una liquidación reciente. La leemos contra lo que pide el
                   artículo 10, les señalamos qué datos faltan y les proponemos cómo
                   administraríamos su edificio, sin costo.

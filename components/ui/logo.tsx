@@ -1,66 +1,52 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { ISOTIPO_PATH, ISOTIPO_VIEWBOX } from "@/lib/brand";
 
-import horizontalSrc from "@/public/logos/costa-horizontal.png";
-import stackedSrc from "@/public/logos/costa-stacked.png";
+/**
+ * Marca del rediseño (Figma 2026-11): isotipo "CE" + lockup "Estudio Costa / & Asociados".
+ * SVG inline con `currentColor`: el mismo trazo va en blanco sobre el hero y el footer
+ * y en navy sobre fondos claros. Reemplaza a los PNG de /public/logos.
+ */
+
+export function Isotipo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox={ISOTIPO_VIEWBOX}
+      aria-hidden="true"
+      fill="currentColor"
+      className={cn("h-8 w-[50px] shrink-0", className)}
+    >
+      <path d={ISOTIPO_PATH} fillRule="evenodd" clipRule="evenodd" />
+    </svg>
+  );
+}
 
 type LogoProps = {
-  variant?: "horizontal" | "stacked" | "responsive";
+  size?: "default" | "lg";
   className?: string;
+  /** Texto accesible. El lockup visible es decorativo para lectores de pantalla. */
   ariaLabel?: string;
-  priority?: boolean;
 };
 
-export function Logo({
-  variant = "responsive",
-  className,
-  ariaLabel = "Costa & Asociados",
-  priority = false,
-}: LogoProps) {
-  if (variant === "stacked") {
-    return (
-      <Image
-        src={stackedSrc}
-        alt={ariaLabel}
-        priority={priority}
-        sizes="280px"
-        placeholder="empty"
-        className={cn("h-auto w-[220px] select-none", className)}
-      />
-    );
-  }
-
-  if (variant === "horizontal") {
-    return (
-      <Image
-        src={horizontalSrc}
-        alt={ariaLabel}
-        priority={priority}
-        sizes="300px"
-        placeholder="empty"
-        className={cn("h-9 w-auto select-none", className)}
-      />
-    );
-  }
-
+export function Logo({ size = "default", className, ariaLabel = "Costa & Asociados" }: LogoProps) {
+  const lg = size === "lg";
   return (
-    <>
-      <Image
-        src={stackedSrc}
-        alt={ariaLabel}
-        priority={priority}
-        sizes="150px"
-        placeholder="empty"
-        className={cn("h-9 w-auto select-none lg:hidden", className)}
-      />
-      <Image
-        src={horizontalSrc}
-        alt={ariaLabel}
-        priority={priority}
-        sizes="340px"
-        placeholder="empty"
-        className={cn("hidden h-8 w-auto select-none lg:block", className)}
-      />
-    </>
+    <span
+      role="img"
+      aria-label={ariaLabel}
+      className={cn("inline-flex items-center", lg ? "gap-[18px]" : "gap-3 sm:gap-3.5", className)}
+    >
+      <Isotipo className={lg ? "h-[41.6px] w-[65px]" : "h-[26px] w-[41px] sm:h-8 sm:w-[50px]"} />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "font-medium leading-[1.1] tracking-normal whitespace-nowrap",
+          lg ? "text-[22px]" : "text-[15px] sm:text-[17px]",
+        )}
+      >
+        Estudio Costa
+        <br />
+        &amp; Asociados
+      </span>
+    </span>
   );
 }

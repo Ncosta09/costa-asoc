@@ -22,7 +22,7 @@ export function AttendedBy({ tone = "light", className }: AttendedByProps) {
       <span
         className={cn(
           "relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1",
-          dark ? "bg-navy-800 ring-cream-50/25" : "bg-cream-100 ring-cream-300",
+          dark ? "bg-navy-800 ring-white/25" : "bg-cream-200 ring-transparent",
         )}
       >
         <Image
@@ -36,13 +36,16 @@ export function AttendedBy({ tone = "light", className }: AttendedByProps) {
           className="object-cover"
         />
       </span>
-      <p className={cn("text-[14.5px] leading-snug", dark ? "text-cream-100/85" : "text-ink-700")}>
-        Los atiende{" "}
-        <span className={cn("font-medium", dark ? "text-cream-50" : "text-navy-900")}>
-          {site.principal.name}
+      <p className="flex flex-col gap-0.5">
+        <span className={cn("text-[16px] sm:text-[17px]", dark ? "text-white/85" : "text-navy-900")}>
+          Los atiende{" "}
+          <span className={cn("font-semibold", dark ? "text-white" : "text-navy-900")}>
+            {site.principal.name}
+          </span>
         </span>
-        <br />
-        {site.principal.credential}, {rpa}
+        <span className={cn("text-[14px] sm:text-[15px]", dark ? "text-white/70" : "text-ink-700")}>
+          {site.principal.credential} · {rpa}
+        </span>
       </p>
     </div>
   );

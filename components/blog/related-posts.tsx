@@ -43,10 +43,10 @@ export function RelatedPosts({
         <Reveal>
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-[52ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 {eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl leading-[1.1] tracking-tight text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-3xl leading-[1.18] tracking-[-0.03em] text-balance text-navy-900 sm:text-[2.5rem]">
                 {title}
               </h2>
             </div>
@@ -86,7 +86,7 @@ export function RelatedPosts({
                   >
                     {formatDate(post.date)}
                   </time>
-                  <h3 className="mt-4 font-display text-[1.25rem] leading-tight tracking-tight text-navy-900">
+                  <h3 className="mt-4 font-display text-[1.25rem] leading-tight tracking-[-0.03em] text-navy-900">
                     {post.title}
                   </h3>
                   <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-700">

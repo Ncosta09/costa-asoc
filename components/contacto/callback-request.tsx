@@ -139,7 +139,7 @@ export function CallbackRequest({ fallbackHref, baseClassName }: CallbackRequest
       <div
         id={panelId}
         hidden={!open}
-        className="mt-3 rounded-xl border border-cream-300 bg-cream-50 p-5 sm:p-6"
+        className="mt-3 card p-5 sm:p-6"
       >
         {state.status === "success" ? (
           <div className="flex items-start gap-4">
@@ -150,7 +150,7 @@ export function CallbackRequest({ fallbackHref, baseClassName }: CallbackRequest
               <h3
                 ref={successRef}
                 tabIndex={-1}
-                className="font-display text-[1.3rem] leading-tight tracking-tight text-navy-900 focus:outline-none"
+                className="font-display text-[1.3rem] leading-tight tracking-[-0.03em] text-navy-900 focus:outline-none"
               >
                 Pedido recibido
               </h3>
@@ -241,7 +241,7 @@ export function CallbackRequest({ fallbackHref, baseClassName }: CallbackRequest
             {state.status === "error" && state.message ? (
               <p
                 role="alert"
-                className="rounded-md border border-terra-700/30 bg-terra-100/50 px-4 py-3 text-[14px] text-terra-900"
+                className="rounded-xl border border-danger-700/30 bg-danger-100 px-4 py-3 text-[14px] text-danger-700"
               >
                 {state.message}
               </p>

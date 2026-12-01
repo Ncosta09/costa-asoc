@@ -12,10 +12,10 @@ export function IntroBlock() {
           {/* Hero sin Reveal: el texto y la foto son LCP y pintan directo (sin opacity:0 previo). */}
           <div className="lg:col-span-7">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Nosotros
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Quiénes somos
               </h1>
               <p className="mt-6 max-w-[58ch] text-[17px] leading-relaxed text-ink-700">
@@ -37,7 +37,7 @@ export function IntroBlock() {
             <div className="h-full">
               <figure className="flex h-full flex-col">
                 {/* TODO: reemplazar por foto de Gabriel en alta resolución (actual: 400x400) */}
-                <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-lg border border-cream-200 bg-cream-100 lg:aspect-auto lg:min-h-[24rem]">
+                <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-[20px] bg-cream-200 lg:aspect-auto lg:min-h-[24rem]">
                   <Image
                     src="/nosotros/gabriel-costa.jpg"
                     alt="Gabriel A. Costa, contador público y titular de Costa & Asociados"
@@ -48,7 +48,7 @@ export function IntroBlock() {
                   />
                 </div>
                 <figcaption className="mt-4">
-                  <p className="font-display text-[1.25rem] leading-tight tracking-tight text-navy-900">
+                  <p className="font-display text-[1.25rem] leading-tight tracking-[-0.03em] text-navy-900">
                     Gabriel A. Costa
                   </p>
                   <p className="mt-1 text-[14px] text-ink-700">
@@ -62,16 +62,16 @@ export function IntroBlock() {
         </div>
 
         <Reveal delay={0.12}>
-          <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-cream-200 bg-cream-200 sm:grid-cols-3">
-            <li className="bg-cream-50 p-7">
-              <p className="font-display text-[1.75rem] leading-none tracking-tight text-navy-900">
+          <ul className="mt-14 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3">
+            <li className="card p-7">
+              <p className="font-display text-[1.75rem] leading-none tracking-[-0.03em] text-navy-900">
                 Desde {site.founded}
               </p>
               <p className="mt-2 text-[14px] text-ink-700">Trayectoria del estudio</p>
             </li>
             {site.registries.map((r) => (
-              <li key={r.label} className="bg-cream-50 p-7">
-                <p className="font-display text-[1.75rem] leading-none tracking-tight text-navy-900">
+              <li key={r.label} className="card p-7">
+                <p className="font-display text-[1.75rem] leading-none tracking-[-0.03em] text-navy-900">
                   {r.short}
                 </p>
                 <p className="mt-2 text-[14px] text-ink-700">{r.full}</p>

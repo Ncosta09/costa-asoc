@@ -30,10 +30,10 @@ export function BlogIndex({ page }: { page: number }) {
       <Container>
         {/* Cabecera sin Reveal: es el H1 above-the-fold y pinta directo. */}
         <div className="mb-14 max-w-[60ch]">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+          <p className="eyebrow">
             Blog
           </p>
-          <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+          <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
             Notas sobre administración de consorcios
             {page > 1 ? <span className="sr-only">, página {page}</span> : null}
           </h1>
@@ -75,7 +75,7 @@ export function BlogIndex({ page }: { page: number }) {
                       >
                         {formatDate(post.date)}
                       </time>
-                      <h2 className="mt-4 font-display text-[1.3rem] leading-tight tracking-tight text-navy-900">
+                      <h2 className="mt-4 font-display text-[1.3rem] leading-tight tracking-[-0.03em] text-navy-900">
                         {post.title}
                       </h2>
                       <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-700">
@@ -106,7 +106,7 @@ function BlogPagination({ page, totalPages }: { page: number; totalPages: number
   if (totalPages <= 1) return null;
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
   const edge =
-    "inline-flex h-11 items-center gap-2 rounded-md px-3 text-[14px] font-medium text-navy-900 transition-colors duration-200 hover:bg-navy-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50";
+    "inline-flex h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-navy-900 transition-colors duration-200 hover:bg-navy-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50";
 
   return (
     <nav aria-label="Paginación del blog" className="mt-14 flex items-center justify-between gap-4 border-t border-cream-200 pt-8">
@@ -127,7 +127,7 @@ function BlogPagination({ page, totalPages }: { page: number; totalPages: number
               aria-current={n === page ? "page" : undefined}
               aria-label={`Página ${n}`}
               className={cn(
-                "inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-[14px] font-medium tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50",
+                "inline-flex h-11 min-w-11 items-center justify-center rounded-full px-2 text-[14px] font-medium tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50",
                 n === page ? "bg-navy-900 text-cream-50" : "text-navy-900 hover:bg-navy-100/60",
               )}
             >

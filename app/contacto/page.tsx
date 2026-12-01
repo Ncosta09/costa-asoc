@@ -45,10 +45,10 @@ export default function ContactoPage() {
           {/* Sin Reveal en el bloque de arriba: H1 y botones de contacto pintan directo. */}
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Contacto
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Hablemos del consorcio
               </h1>
               <p className="mt-6 max-w-[58ch] text-[17px] leading-relaxed text-ink-700">
@@ -65,7 +65,7 @@ export default function ContactoPage() {
 
           <div className="mt-14 grid grid-cols-1 gap-14 border-t border-cream-200 pt-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <h2 className="mb-6 font-display text-[1.6rem] leading-tight tracking-tight text-navy-900">
+              <h2 className="mb-6 font-display text-[1.6rem] leading-tight tracking-[-0.03em] text-navy-900">
                 O déjennos sus datos
               </h2>
               <ContactForm variant="full" source="contacto" />
@@ -82,7 +82,7 @@ export default function ContactoPage() {
       <Section spacing="tight" tone="muted">
         <Container>
           <Reveal>
-            <h2 className="mb-6 font-display text-[1.6rem] leading-tight tracking-tight text-navy-900">
+            <h2 className="mb-6 font-display text-[1.6rem] leading-tight tracking-[-0.03em] text-navy-900">
               Cómo llegar a la oficina
             </h2>
             <ContactMap />

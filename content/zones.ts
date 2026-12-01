@@ -32,4 +32,8 @@ export const zoneHrefs: Partial<Record<(typeof coverageZones)[number], string>> 
   Palermo: "/administracion-de-consorcios-palermo",
   Recoleta: "/administracion-de-consorcios-recoleta",
   "Villa Urquiza": "/administracion-de-consorcios-villa-urquiza",
+  "Núñez": "/administracion-de-consorcios-nunez",
+  Colegiales: "/administracion-de-consorcios-colegiales",
+  "Puerto Madero": "/administracion-de-consorcios-puerto-madero",
+  Microcentro: "/administracion-de-consorcios-microcentro",
 };

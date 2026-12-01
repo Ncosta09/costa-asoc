@@ -10,10 +10,10 @@ export function PhilosophyList() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <Reveal>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Filosofía
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Principios que sostenemos
               </h2>
               <p className="mt-5 max-w-[36ch] text-[15.5px] leading-relaxed text-ink-700">
@@ -35,7 +35,7 @@ export function PhilosophyList() {
                       0{i + 1}
                     </span>
                     <div>
-                      <h3 className="font-display text-[1.25rem] leading-tight tracking-tight text-navy-900">
+                      <h3 className="font-display text-[1.25rem] leading-tight tracking-[-0.03em] text-navy-900">
                         {p.title}
                       </h3>
                       <p className="mt-2 text-[15px] leading-relaxed text-ink-700">

@@ -148,10 +148,10 @@ export default function VillaPueyrredonPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Villa Pueyrredón · Comuna 12 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Villa Pueyrredón
               </h1>
               <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -198,7 +198,7 @@ export default function VillaPueyrredonPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/avenida-albarellos-villa-pueyrredon.jpg"
                   alt="Avenida Albarellos en Villa Pueyrredón, arbolada, con casas bajas, PH y un edificio de departamentos de media altura"
@@ -224,10 +224,10 @@ export default function VillaPueyrredonPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 La vereda de enfrente
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Campana de un lado, su edificio del otro
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -264,10 +264,10 @@ export default function VillaPueyrredonPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Fachadas y balcones
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   El edificio que ya cumplió cuarenta años tiene una certificación en
                   el calendario
                 </h2>
@@ -331,18 +331,18 @@ export default function VillaPueyrredonPage() {
               </div>
 
               <div className="space-y-6 lg:col-span-5">
-                <div className="w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
+                <div className="w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-[15px]">
-                      <caption className="mb-4 text-left text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                      <caption className="mb-4 text-left eyebrow">
                         Cada cuánto se certifica, según la antigüedad
                       </caption>
                       <thead className="border-b border-cream-300">
                         <tr>
-                          <th scope="col" className="py-2.5 pr-3 font-display text-[14px] font-semibold tracking-tight text-navy-900">
+                          <th scope="col" className="py-2.5 pr-3 font-display text-[14px] font-semibold tracking-[-0.03em] text-navy-900">
                             Antigüedad del edificio
                           </th>
-                          <th scope="col" className="py-2.5 pl-3 font-display text-[14px] font-semibold tracking-tight text-navy-900">
+                          <th scope="col" className="py-2.5 pl-3 font-display text-[14px] font-semibold tracking-[-0.03em] text-navy-900">
                             Certificación
                           </th>
                         </tr>
@@ -366,8 +366,8 @@ export default function VillaPueyrredonPage() {
                   </p>
                 </div>
 
-                <div className="w-full rounded-2xl border border-cream-300 p-7">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] border border-cream-300 p-7">
+                  <p className="eyebrow">
                     Quién queda afuera
                   </p>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-ink-800">
@@ -393,10 +393,10 @@ export default function VillaPueyrredonPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 De la certificación a la expensa
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Quién hace qué cuando la fachada necesita atención
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -507,10 +507,10 @@ export default function VillaPueyrredonPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Entre la General Paz y las vías del Mitre
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -532,7 +532,7 @@ export default function VillaPueyrredonPage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Villa Pueyrredón en Google Maps"
                     src="https://www.google.com/maps?q=Villa+Pueyrred%C3%B3n,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -557,10 +557,10 @@ export default function VillaPueyrredonPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El servicio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Un contador a cargo de los números del edificio
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -594,8 +594,8 @@ export default function VillaPueyrredonPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full card p-7">
+                  <p className="eyebrow">
                     La oficina
                   </p>
                   <p className="mt-3 font-display text-[1.3rem] leading-snug text-navy-900">
@@ -633,15 +633,15 @@ export default function VillaPueyrredonPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Su edificio está del otro lado de Campana?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Mándennos la última liquidación de expensas y, si la tienen, la fecha
                   de la última certificación de fachada. Les decimos qué vence y cuándo,
                   y les acercamos una propuesta de administración sin cargo.

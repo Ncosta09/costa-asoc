@@ -17,7 +17,7 @@ export function BlogMidCta({ variant }: { variant: MidCtaVariant }) {
       aria-label="Cambio de administrador"
       className="relative my-12 rounded-2xl border border-cream-200 bg-cream-100/70 p-6 before:absolute before:inset-y-6 before:left-0 before:w-[3px] before:rounded-full before:bg-terra-700 before:content-[''] sm:p-8 sm:before:inset-y-8"
     >
-      <p className="font-display text-[1.3rem] leading-tight tracking-tight text-balance text-navy-900 sm:text-[1.45rem]">
+      <p className="font-display text-[1.3rem] leading-tight tracking-[-0.03em] text-balance text-navy-900 sm:text-[1.45rem]">
         {copy.title}
       </p>
       <p className="mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-ink-700">
@@ -28,7 +28,7 @@ export function BlogMidCta({ variant }: { variant: MidCtaVariant }) {
           href={`${site.contact.whatsappHref}?text=${encodeURIComponent(MENSAJE)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center justify-center gap-2.5 rounded-md bg-navy-900 px-5 text-[15px] font-medium text-cream-50 transition-colors duration-200 hover:bg-navy-800 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100"
+          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-navy-900 px-6 text-[16px] font-semibold text-sky-100 transition-colors duration-200 hover:bg-navy-700 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100"
         >
           <WhatsAppIcon className="h-[18px] w-[18px]" />
           Escribirnos por WhatsApp

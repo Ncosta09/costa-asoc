@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
-import { navLinks } from "@/content/site";
+import { navLinks, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-export function MobileDrawer() {
+export function MobileDrawer({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
@@ -52,7 +52,10 @@ export function MobileDrawer() {
         aria-expanded={open}
         aria-controls="mobile-drawer"
         onClick={() => setOpen(true)}
-        className="-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 transition-colors hover:bg-navy-100/60 lg:hidden"
+        className={cn(
+          "-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden",
+          tone === "light" ? "text-white hover:bg-white/10" : "text-navy-900 hover:bg-navy-100/60",
+        )}
       >
         <Menu aria-hidden="true" strokeWidth={1.75} className="h-5 w-5" />
       </button>
@@ -87,9 +90,9 @@ export function MobileDrawer() {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menú"
-                className="fixed inset-y-0 right-0 z-[101] flex w-[88%] max-w-sm flex-col bg-cream-50 shadow-[0_24px_80px_-12px_rgba(13,45,92,0.25)] lg:hidden"
+                className="fixed inset-y-0 right-0 z-[101] flex w-[88%] max-w-sm flex-col bg-cream-50 shadow-[0_24px_80px_-12px_rgba(18,39,80,0.25)] lg:hidden"
               >
-                <div className="flex h-[64px] items-center justify-between border-b border-cream-200 px-5">
+                <div className="flex h-[72px] items-center justify-between border-b border-cream-200 px-5 text-navy-900">
                   <Logo />
                   <button
                     type="button"
@@ -112,7 +115,7 @@ export function MobileDrawer() {
                             href={link.href}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                              "block rounded-md px-4 py-3 text-lg font-medium tracking-tight transition-colors",
+                              "block rounded-xl px-4 py-3 text-lg font-medium tracking-tight transition-colors",
                               active
                                 ? "bg-navy-100/60 text-navy-900"
                                 : "text-ink-800 hover:bg-cream-100",
@@ -126,10 +129,18 @@ export function MobileDrawer() {
                   </ul>
                 </nav>
 
-                <div className="border-t border-cream-200 p-5">
+                <div className="flex flex-col gap-3 border-t border-cream-200 p-5">
                   <Button href="/contacto" variant="primary" size="lg" className="w-full">
                     Solicitar propuesta
+                    <ArrowRight aria-hidden="true" strokeWidth={2} className="h-[18px] w-[18px]" />
                   </Button>
+                  <a
+                    href={site.contact.phoneHref}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full text-[16px] font-medium text-navy-900"
+                  >
+                    <Phone aria-hidden="true" strokeWidth={1.75} className="h-[18px] w-[18px]" />
+                    {site.contact.phone}
+                  </a>
                 </div>
               </motion.aside>
             ) : null}

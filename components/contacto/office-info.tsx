@@ -6,11 +6,11 @@ export function OfficeInfo() {
     <div className="flex flex-col gap-8">
       <ul className="flex flex-col divide-y divide-cream-200 border-y border-cream-200">
         <li className="grid grid-cols-[auto_1fr] items-start gap-4 py-5">
-          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-md bg-navy-100 text-navy-900">
+          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
             <MapPin aria-hidden="true" strokeWidth={1.5} className="h-4.5 w-4.5" />
           </span>
           <div>
-            <p className="font-display text-[1.05rem] tracking-tight text-navy-900">
+            <p className="font-display text-[1.05rem] tracking-[-0.03em] text-navy-900">
               {site.address.street}
             </p>
             <p className="mt-1 text-[14px] text-ink-700">{site.address.city}</p>
@@ -28,11 +28,11 @@ export function OfficeInfo() {
         </li>
 
         <li className="grid grid-cols-[auto_1fr] items-start gap-4 py-5">
-          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-md bg-navy-100 text-navy-900">
+          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
             <Clock aria-hidden="true" strokeWidth={1.5} className="h-4.5 w-4.5" />
           </span>
           <div>
-            <p className="font-display text-[1.05rem] tracking-tight text-navy-900">
+            <p className="font-display text-[1.05rem] tracking-[-0.03em] text-navy-900">
               Horario de atención
             </p>
             <p className="mt-1 text-[14px] text-ink-700">{site.hours.label}</p>
@@ -40,11 +40,11 @@ export function OfficeInfo() {
         </li>
 
         <li className="grid grid-cols-[auto_1fr] items-start gap-4 py-5">
-          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-md bg-navy-100 text-navy-900">
+          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
             <Phone aria-hidden="true" strokeWidth={1.5} className="h-4.5 w-4.5" />
           </span>
           <div>
-            <p className="font-display text-[1.05rem] tracking-tight text-navy-900">
+            <p className="font-display text-[1.05rem] tracking-[-0.03em] text-navy-900">
               Teléfono
             </p>
             <a
@@ -57,11 +57,11 @@ export function OfficeInfo() {
         </li>
 
         <li className="grid grid-cols-[auto_1fr] items-start gap-4 py-5">
-          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-md bg-navy-100 text-navy-900">
+          <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
             <Mail aria-hidden="true" strokeWidth={1.5} className="h-4.5 w-4.5" />
           </span>
           <div>
-            <p className="font-display text-[1.05rem] tracking-tight text-navy-900">
+            <p className="font-display text-[1.05rem] tracking-[-0.03em] text-navy-900">
               Email
             </p>
             <a
@@ -74,7 +74,7 @@ export function OfficeInfo() {
         </li>
       </ul>
 
-      <div className="grid grid-cols-[auto_1fr] items-start gap-3 rounded-lg border border-terra-700/20 bg-terra-100/40 p-4">
+      <div className="grid grid-cols-[auto_1fr] items-start gap-3 rounded-[20px] bg-navy-100 p-5">
         <AlertCircle aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 text-terra-700" />
         <p className="text-[13.5px] leading-relaxed text-ink-800">
           <span className="font-medium text-terra-900">Guardia para emergencias.</span> Fuera del

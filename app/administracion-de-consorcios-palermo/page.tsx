@@ -215,10 +215,10 @@ export default function PalermoPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Palermo · Comuna 14 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Palermo
               </h1>
               <p className="mt-6 max-w-[60ch] text-[18px] leading-relaxed text-ink-800">
@@ -257,7 +257,7 @@ export default function PalermoPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/avenida-del-libertador-palermo.jpg"
                   alt="Torres de departamentos sobre la Avenida del Libertador, frente a los árboles del Parque Tres de Febrero"
@@ -284,10 +284,10 @@ export default function PalermoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Los amenities
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Comunes, pero no indispensables
                 </h2>
               </div>
@@ -330,7 +330,7 @@ export default function PalermoPage() {
                 Qué hace falta para cada decisión
               </h3>
               <p className="mt-3 text-[13px] text-ink-700/80 sm:hidden">Deslicen la tabla para ver la norma de cada caso.</p>
-              <div className="mt-3 overflow-x-auto rounded-2xl ring-1 ring-cream-300 sm:mt-6">
+              <div className="mt-3 overflow-x-auto rounded-[20px] ring-1 ring-cream-300 sm:mt-6">
                 <table className="w-full min-w-[640px] border-collapse bg-cream-50 text-left">
                   <thead>
                     <tr className="bg-cream-100 text-xs font-medium uppercase tracking-[0.14em] text-ink-700/80">
@@ -371,10 +371,10 @@ export default function PalermoPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 El calendario de la torre
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Cinco obligaciones, cinco fechas distintas
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -448,10 +448,10 @@ export default function PalermoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   De los Bosques de Palermo a las torres del Libertador
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -473,7 +473,7 @@ export default function PalermoPage() {
                 </div>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Palermo en Google Maps"
                     src="https://www.google.com/maps?q=Palermo,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=13&hl=es&output=embed"
@@ -498,10 +498,10 @@ export default function PalermoPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Cómo trabajamos
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Cada vencimiento, antes de que venza
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -538,8 +538,8 @@ export default function PalermoPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <div className="w-full rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300">
+                  <p className="eyebrow">
                     Dónde estamos
                   </p>
                   <p className="mt-3 font-display text-[1.3rem] leading-snug text-navy-900">
@@ -582,15 +582,15 @@ export default function PalermoPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Alguien en su torre sabe qué vence este año?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Cuéntennos cómo es el edificio y envíennos una liquidación reciente.
                   Les decimos qué obligaciones tendría que tener al día y les proponemos
                   cómo lo administraríamos, sin costo.

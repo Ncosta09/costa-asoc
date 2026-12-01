@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { trackEvent } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
-import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { submitContact, type ContactFormState } from "@/app/contacto/actions";
 import {
   Field,
@@ -53,7 +53,7 @@ function SubmitButton({ label }: { label: string }) {
       size="lg"
       disabled={pending}
       aria-disabled={pending}
-      className="w-full sm:w-auto"
+      className="w-full"
     >
       {pending ? (
         <>
@@ -61,7 +61,10 @@ function SubmitButton({ label }: { label: string }) {
           Enviando…
         </>
       ) : (
-        label
+        <>
+          {label}
+          <ArrowRight aria-hidden="true" strokeWidth={2} className="h-[18px] w-[18px]" />
+        </>
       )}
     </Button>
   );
@@ -121,7 +124,7 @@ export function ContactForm({
     return (
       <div
         className={cn(
-          "rounded-xl border border-cream-300 bg-cream-50 p-8 sm:p-10",
+          "card p-8 sm:p-10",
           className,
         )}
       >
@@ -133,7 +136,7 @@ export function ContactForm({
             <h2
               ref={successRef}
               tabIndex={-1}
-              className="font-display text-[1.75rem] leading-tight tracking-tight text-navy-900 focus:outline-none"
+              className="font-display text-[1.75rem] leading-tight tracking-[-0.03em] text-navy-900 focus:outline-none"
             >
               Consulta recibida
             </h2>
@@ -212,24 +215,24 @@ export function ContactForm({
       {/* Una sola pregunta con dos respuestas posibles: el panel y el "o" evitan que
           Teléfono y Email se lean como dos obligatorios más. */}
       <fieldset
-        className="rounded-lg bg-cream-100/60 px-4 pb-4 pt-3.5 ring-1 ring-cream-200/80 sm:px-5 sm:pb-5"
+        className="min-w-0"
         aria-describedby={contactError ? `${CONTACT_METHOD_ERROR}-error` : "contact-hint"}
       >
-        <legend className="float-left mb-3 w-full text-[13px] font-medium tracking-[0.005em] text-navy-900">
+        <legend className="float-left mb-2.5 w-full text-[15px] text-ink-900">
           ¿Cómo los contactamos?
-          <span aria-hidden="true" className="ml-1 text-terra-700">
+          <span aria-hidden="true" className="ml-1">
             *
           </span>
-          <span className="ml-2 font-normal text-ink-700" id="contact-hint">
-            Con uno alcanza
+          <span className="text-ink-700" id="contact-hint">
+            {" "}· Con uno alcanza
           </span>
         </legend>
-        <div className="clear-both grid grid-cols-1 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-x-3">
+        <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
           <Field
             label="Teléfono"
             name="phone"
             error={errors.phone}
-            labelClassName="font-normal text-ink-700"
+            labelClassName="sr-only"
           >
             <TextInput
               id="phone"
@@ -237,31 +240,24 @@ export function ContactForm({
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="11 2345-6789"
+              placeholder="Teléfono"
               defaultValue={values.phone ?? ""}
               invalid={Boolean(errors.phone || contactError)}
               aria-describedby={describedBy("phone", errors.phone)}
             />
           </Field>
-          <span
-            aria-hidden="true"
-            className="flex items-center gap-3 text-[13px] italic text-ink-700 sm:mt-[27.5px] sm:h-11"
-          >
-            <span className="h-px flex-1 bg-cream-300 sm:hidden" />o
-            <span className="h-px flex-1 bg-cream-300 sm:hidden" />
-          </span>
           <Field
             label="Email"
             name="email"
             error={errors.email}
-            labelClassName="font-normal text-ink-700"
+            labelClassName="sr-only"
           >
             <TextInput
               id="email"
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="nombre@ejemplo.com"
+              placeholder="Email"
               defaultValue={values.email ?? ""}
               invalid={Boolean(errors.email || contactError)}
               aria-describedby={describedBy("email", errors.email)}
@@ -272,7 +268,7 @@ export function ContactForm({
           <p
             id={`${CONTACT_METHOD_ERROR}-error`}
             role="alert"
-            className="mt-3 text-[12.5px] text-terra-700"
+            className="mt-3 text-[13.5px] text-danger-700"
           >
             {contactError}
           </p>
@@ -289,7 +285,7 @@ export function ContactForm({
           id="neighborhood"
           name="neighborhood"
           autoComplete="off"
-          placeholder="Villa Devoto, Palermo, Caballito…"
+          placeholder="Ej.: Villa Devoto"
           defaultValue={values.neighborhood ?? ""}
           invalid={Boolean(errors.neighborhood)}
           aria-describedby={describedBy("neighborhood", errors.neighborhood)}
@@ -305,7 +301,7 @@ export function ContactForm({
       <details
         ref={detailsRef}
         className={cn(
-          "group rounded-md border border-cream-300 bg-cream-50",
+          "group",
           !compact &&
             "lg:rounded-none lg:border-x-0 lg:border-b-0 lg:border-cream-200 lg:bg-transparent lg:pt-6 lg:[&::details-content]:[content-visibility:visible]",
         )}
@@ -326,13 +322,15 @@ export function ContactForm({
       >
         <summary
           className={cn(
-            "flex cursor-pointer list-none items-center justify-between gap-3 rounded-md px-3.5 py-3 text-[14px] font-medium text-navy-900 [&::-webkit-details-marker]:hidden",
+            "flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-[15px] font-medium text-navy-900 [&::-webkit-details-marker]:hidden",
             !compact &&
               "lg:cursor-default lg:px-0 lg:py-0 lg:font-display lg:text-[1.15rem] lg:font-normal lg:tracking-tight",
           )}
         >
           {compact ? (
-            "Datos del edificio (opcional)"
+            <span className="order-2">
+              Sumar más detalles <span className="font-normal text-ink-700">(opcional)</span>
+            </span>
           ) : (
             <span>
               Datos del edificio{" "}
@@ -345,14 +343,14 @@ export function ContactForm({
             aria-hidden="true"
             strokeWidth={1.75}
             className={cn(
-              "h-4 w-4 text-ink-500 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none",
+              "order-1 h-4 w-4 text-navy-900 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none",
               !compact && "lg:hidden",
             )}
           />
         </summary>
         <div
           className={cn(
-            "border-t border-cream-200 px-3.5 pb-4 pt-4",
+            "pt-4",
             !compact && "lg:border-t-0 lg:px-0 lg:pb-0 lg:pt-5",
           )}
         >
@@ -363,15 +361,15 @@ export function ContactForm({
       {state.status === "error" && state.message ? (
         <p
           role="alert"
-          className="rounded-md border border-terra-700/30 bg-terra-100/50 px-4 py-3 text-[14px] text-terra-900"
+          className="rounded-xl border border-danger-700/30 bg-danger-100 px-4 py-3 text-[14px] text-danger-700"
         >
           {state.message}
         </p>
       ) : null}
 
-      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[12.5px] text-ink-700">{site.hours.responseNote}</p>
-        <SubmitButton label={compact ? "Pedir propuesta" : "Enviar consulta"} />
+      <div className="flex flex-col gap-4 pt-1">
+        <SubmitButton label={compact ? "Solicitar propuesta sin cargo" : "Enviar consulta"} />
+        <p className="text-center text-[14px] text-ink-700">{site.hours.responseNote}</p>
       </div>
     </form>
   );

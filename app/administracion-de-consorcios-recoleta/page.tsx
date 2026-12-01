@@ -210,10 +210,10 @@ export default function RecoletaPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Recoleta · Comuna 2 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Recoleta
               </h1>
               <p className="mt-6 max-w-[58ch] text-[18px] leading-relaxed text-ink-800">
@@ -251,7 +251,7 @@ export default function RecoletaPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/avenida-alvear-y-callao-recoleta.jpg"
                   alt="Edificio de departamentos con mansarda, balcones de hierro forjado y frente de piedra en la esquina de Avenida Alvear y Callao"
@@ -278,10 +278,10 @@ export default function RecoletaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Edificios protegidos
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Qué cuida la Ciudad cuando cataloga un edificio
                 </h2>
               </div>
@@ -310,7 +310,7 @@ export default function RecoletaPage() {
               {niveles.map((n) => (
                 <li
                   key={n.nombre}
-                  className="flex flex-col rounded-2xl bg-cream-50 p-6 ring-1 ring-cream-300 sm:p-7"
+                  className="flex flex-col card p-6 sm:p-7"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream-100 ring-1 ring-cream-300">
@@ -353,10 +353,10 @@ export default function RecoletaPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Dos normas para cada decisión
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Lo que resuelve el consorcio y lo que autoriza la Ciudad
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -375,7 +375,7 @@ export default function RecoletaPage() {
           <Reveal delay={0.08}>
             <ol className="mt-12 space-y-4">
               {casos.map((c, i) => (
-                <li key={c.caso} className="rounded-2xl ring-1 ring-cream-300">
+                <li key={c.caso} className="rounded-[20px] ring-1 ring-cream-300">
                   <h3 className="flex items-baseline gap-3 rounded-t-2xl bg-cream-100 px-5 py-4 font-display text-[1.2rem] leading-snug text-navy-900 sm:px-7">
                     <span aria-hidden="true" className="font-sans text-[13px] font-medium tabular-nums text-terra-700">
                       {String(i + 1).padStart(2, "0")}
@@ -423,10 +423,10 @@ export default function RecoletaPage() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 La fachada antigua
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Cariátides, cornisas y una certificación cada cuatro años
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -461,7 +461,7 @@ export default function RecoletaPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6 lg:pt-10">
-              <div className="rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300 sm:p-8">
+              <div className="card p-7 sm:p-8">
                 <div className="flex items-center gap-3">
                   <ScrollText aria-hidden="true" strokeWidth={1.75} className="h-5 w-5 shrink-0 text-terra-700" />
                   <h3 className="font-display text-[1.3rem] leading-snug text-navy-900">
@@ -536,10 +536,10 @@ export default function RecoletaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Del convento de los recoletos a la Petit París
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -568,7 +568,7 @@ export default function RecoletaPage() {
                 </p>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Recoleta en Google Maps"
                     src="https://www.google.com/maps?q=Recoleta,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -592,10 +592,10 @@ export default function RecoletaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Cómo trabajamos
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   El expediente del edificio, antes que la obra
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -629,10 +629,10 @@ export default function RecoletaPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
+                <div className="w-full card p-7">
                   <div className="flex items-center gap-2.5">
                     <Building2 aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-terra-700" />
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                    <p className="eyebrow">
                       Dónde estamos
                     </p>
                   </div>
@@ -675,15 +675,15 @@ export default function RecoletaPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Tienen una obra de fachada en puerta?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Envíennos la dirección del edificio y la última liquidación. Les
                   contamos qué habría que revisar antes de contratar y cómo
                   administraríamos el consorcio, sin costo.

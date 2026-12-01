@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GA_ID, getConsent, setConsent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,29 @@ import { cn } from "@/lib/utils";
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false);
   const [entered, setEntered] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Publica cuánto ocupa el banner desde el borde inferior de la ventana
+  // (`--consent-offset` en <html>): el WhatsApp flotante lo usa para subirse
+  // y quedar arriba del banner en vez de quedar tapado.
+  useEffect(() => {
+    const el = ref.current;
+    if (!visible || !el) return;
+    const root = document.documentElement;
+    const update = () => {
+      const top = el.getBoundingClientRect().top;
+      root.style.setProperty("--consent-offset", `${Math.max(0, window.innerHeight - top)}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.removeProperty("--consent-offset");
+    };
+  }, [visible]);
 
   useEffect(() => {
     if (!GA_ID || getConsent() !== null) return;
@@ -37,6 +60,7 @@ export function ConsentBanner() {
 
   return (
     <div
+      ref={ref}
       role="dialog"
       aria-label="Aviso de cookies"
       className={cn(

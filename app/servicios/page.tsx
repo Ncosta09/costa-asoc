@@ -46,10 +46,10 @@ export default function ServiciosPage() {
         <Container>
           <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Servicios
               </p>
-              <h1 className="mt-3 font-display text-[2.15rem] leading-[1.05] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.25rem]">
+              <h1 className="mt-3 font-display text-[2.15rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.25rem]">
                 Administración de consorcios en CABA a cargo de Contadores Públicos
               </h1>
               <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-ink-800 sm:mt-6 sm:text-[18px]">
@@ -108,8 +108,8 @@ export default function ServiciosPage() {
             {/* Columna derecha (vacía hasta ahora en desktop): el pedido en la página.
                 En mobile cae debajo del hero y es el destino del botón de arriba. */}
             <div id="pedir-propuesta" className="scroll-mt-header lg:col-span-5">
-              <div className="rounded-xl border border-cream-300 bg-cream-50 p-5 shadow-card sm:p-8">
-                <h2 className="font-display text-[1.4rem] leading-tight tracking-tight text-navy-900 sm:text-[1.6rem]">
+              <div className="card p-6 sm:p-10">
+                <h2 className="font-display text-[1.4rem] leading-tight tracking-[-0.03em] text-navy-900 sm:text-[1.6rem]">
                   Pidan una propuesta sin cargo
                 </h2>
                 <p className="mt-2 text-[14px] leading-snug text-ink-700">
@@ -139,25 +139,25 @@ export default function ServiciosPage() {
         tone="muted"
       />
 
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Hablemos del edificio
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Cada propuesta se arma a medida, según la complejidad operativa y las
                   prioridades que defina el consejo.
                 </p>
-                <AttendedBy tone="dark" className="mt-8" />
+                <AttendedBy className="mt-8" />
               </div>
               <div className="flex flex-col gap-4 lg:col-span-4">
                 <Button href="#pedir-propuesta" variant="primary" size="lg" className="w-full">
                   Solicitar propuesta
                 </Button>
-                <DirectContact tone="dark" />
+                <DirectContact />
               </div>
             </div>
           </Reveal>

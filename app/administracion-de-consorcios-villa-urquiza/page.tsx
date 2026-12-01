@@ -181,10 +181,10 @@ export default function VillaUrquizaPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="max-w-[64ch] lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Villa Urquiza · Comuna 12 · CABA
               </p>
-              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.04] tracking-[-0.025em] text-balance text-navy-900 sm:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-[2.5rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[3.5rem]">
                 Administración de consorcios en Villa Urquiza
               </h1>
               <p className="mt-6 max-w-[58ch] text-[18px] leading-relaxed text-ink-800">
@@ -223,7 +223,7 @@ export default function VillaUrquizaPage() {
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-cream-300">
+              <div className="overflow-hidden rounded-[20px] border border-cream-300">
                 <Image
                   src="/zonas/avenida-congreso-y-donado-villa-urquiza.jpg"
                   alt="Edificio de departamentos de siete pisos con balcones corridos y terraza con plantas, en la esquina de Avenida Congreso y Donado"
@@ -250,7 +250,7 @@ export default function VillaUrquizaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   <Hourglass
                     aria-hidden="true"
                     strokeWidth={1.75}
@@ -258,7 +258,7 @@ export default function VillaUrquizaPage() {
                   />
                   Edificios a estrenar
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Cuatro plazos que empiezan a correr con la entrega
                 </h2>
               </div>
@@ -287,7 +287,7 @@ export default function VillaUrquizaPage() {
               {plazos.map((p) => (
                 <li
                   key={p.titulo}
-                  className="flex flex-col rounded-2xl bg-cream-50 p-6 ring-1 ring-cream-300"
+                  className="flex flex-col card p-6"
                 >
                   <p className="flex items-baseline gap-2 text-navy-900">
                     <span className="font-display text-[3rem] leading-none tabular-nums tracking-[-0.03em]">
@@ -322,10 +322,10 @@ export default function VillaUrquizaPage() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 Cuando aparece una falla
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Si la falla está en una parte común, el reclamo es del consorcio
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -346,7 +346,7 @@ export default function VillaUrquizaPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6 lg:pt-10">
-              <div className="rounded-2xl bg-cream-100 p-7 ring-1 ring-cream-300 sm:p-8">
+              <div className="rounded-[20px] bg-cream-100 p-7 ring-1 ring-cream-300 sm:p-8">
                 <h3 className="font-display text-[1.3rem] leading-snug text-navy-900">
                   Lo que hacemos en las primeras semanas
                 </h3>
@@ -411,7 +411,7 @@ export default function VillaUrquizaPage() {
         <Container>
           <Reveal>
             <div className="max-w-[62ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+              <p className="eyebrow">
                 <FolderOpen
                   aria-hidden="true"
                   strokeWidth={1.75}
@@ -419,7 +419,7 @@ export default function VillaUrquizaPage() {
                 />
                 El archivo del consorcio
               </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                 Sin la fecha de entrega, ningún plazo se puede contar
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-700">
@@ -438,12 +438,12 @@ export default function VillaUrquizaPage() {
           <Reveal delay={0.06}>
             <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {archivo.map((a) => (
-                <li key={a.titulo} className="rounded-2xl bg-cream-50 p-6 ring-1 ring-cream-300">
+                <li key={a.titulo} className="card p-6">
                   <h3 className="font-display text-[1.15rem] leading-snug text-navy-900">{a.titulo}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{a.texto}</p>
                 </li>
               ))}
-              <li className="flex flex-col justify-between rounded-2xl bg-navy-900 p-6">
+              <li className="flex flex-col justify-between rounded-[20px] bg-navy-900 p-6">
                 <div className="flex items-center gap-2.5">
                   <KeyRound aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-cream-100" />
                   <h3 className="font-display text-[1.15rem] leading-snug text-cream-50">
@@ -483,10 +483,10 @@ export default function VillaUrquizaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   El barrio
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   De un loteo de 1887 a las torres de Triunvirato
                 </h2>
                 <div className="mt-8 space-y-7">
@@ -523,7 +523,7 @@ export default function VillaUrquizaPage() {
                 </p>
               </div>
               <div className="lg:col-span-6 lg:flex lg:flex-col lg:justify-center">
-                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-lg border border-cream-300 bg-cream-100 sm:h-[420px]">
+                <div className="relative isolate z-0 h-[320px] w-full overflow-hidden rounded-[20px] border border-cream-300 bg-cream-100 sm:h-[420px]">
                   <iframe
                     title="Villa Urquiza en Google Maps"
                     src="https://www.google.com/maps?q=Villa+Urquiza,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires&z=14&hl=es&output=embed"
@@ -547,10 +547,10 @@ export default function VillaUrquizaPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                <p className="eyebrow">
                   Cómo trabajamos
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-navy-900 sm:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   Un consorcio nuevo, ordenado desde la primera liquidación
                 </h2>
                 <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-700">
@@ -578,10 +578,10 @@ export default function VillaUrquizaPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 lg:flex lg:items-center">
-                <div className="w-full rounded-2xl bg-cream-50 p-7 ring-1 ring-cream-300">
+                <div className="w-full card p-7">
                   <div className="flex items-center gap-2.5">
                     <Building2 aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-terra-700" />
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-terra-700">
+                    <p className="eyebrow">
                       Dónde estamos
                     </p>
                   </div>
@@ -624,15 +624,15 @@ export default function VillaUrquizaPage() {
       />
 
       {/* CTA FINAL */}
-      <Section tone="navy" spacing="default">
+      <Section tone="muted" spacing="tight">
         <Container>
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="card grid grid-cols-1 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-balance text-cream-50 sm:text-[2.5rem]">
+                <h2 className="font-display text-[2rem] leading-[1.15] tracking-[-0.035em] text-balance text-navy-900 sm:text-[2.5rem]">
                   ¿Su edificio tiene menos de diez años?
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-cream-100/85">
+                <p className="mt-4 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-700">
                   Cuéntennos la dirección y cuándo se entregó. Les decimos qué
                   documentación debería tener el consorcio, qué plazos siguen abiertos y
                   cómo lo administraríamos, sin costo.

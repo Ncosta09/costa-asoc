@@ -86,6 +86,8 @@ export function barrioServiceSchema(
   barrio: string,
   path: string,
   description?: string | null,
+  /** Barrio oficial cuando `barrio` es un nombre de uso (Microcentro → San Nicolás). */
+  officialBarrio?: string,
 ) {
   const url = `${site.url}${path}`;
   return {
@@ -99,7 +101,8 @@ export function barrioServiceSchema(
     provider: { "@id": ORG_ID },
     areaServed: {
       "@type": "Place",
-      name: barrio,
+      name: officialBarrio ?? barrio,
+      ...(officialBarrio ? { alternateName: barrio } : {}),
       containedInPlace: { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
     },
   };
@@ -136,7 +139,7 @@ export function professionalServiceSchema() {
     priceRange: site.priceRange,
     // `image` apunta a la OG generada por app/opengraph-image.tsx (200 OK), no a un PNG inexistente.
     image: `${site.url}/opengraph-image`,
-    logo: `${site.url}/logos/costa-horizontal.png`,
+    logo: `${site.url}/logo.png`,
     ...(sameAs.length ? { sameAs } : {}),
     founder: principalPerson(),
     // Ficha de Google Business Profile (también entra en sameAs).
