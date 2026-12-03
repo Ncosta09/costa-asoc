@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cabaBarrios, MAP_VIEWBOX, type MapBarrio } from "@/content/caba-map";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,9 @@ import { cn } from "@/lib/utils";
  * Mapa + leyenda de Cobertura, interactivos: al pasar el mouse (o enfocar con teclado)
  * por un barrio de la leyenda o del mapa, ese barrio "se levanta" de la ciudad
  * (sube, crece un poco y proyecta sombra) y su número se destaca en los dos lados.
+ * Clic en un barrio del mapa = clic en su nombre de la leyenda: lleva a su landing
+ * (Clarity mostraba clics muertos sobre el mapa). Los links del SVG no entran al
+ * orden de tabulación: el teclado y los lectores de pantalla usan la leyenda.
  */
 
 export type Zone = { n: number; name: string; href?: string };
@@ -70,7 +74,9 @@ export function CoberturaInteractive({
   otros: Zone[];
   footnote: React.ReactNode;
 }) {
+  const router = useRouter();
   const [active, setActive] = useState<number | null>(null);
+  const hrefs = new Map([...foco, ...otros].filter((z) => z.href).map((z) => [z.n, z.href!]));
   const lifted = active ? cabaBarrios.find((b) => b.n === active) : undefined;
 
   const bind = (n: number) => ({
@@ -126,22 +132,41 @@ export function CoberturaInteractive({
               <feDropShadow dx="0" dy="14" stdDeviation="10" floodColor="#050607" floodOpacity="0.55" />
             </filter>
           </defs>
-          {cabaBarrios.map((b) => (
-            <path
-              key={b.name}
-              d={b.d}
-              fill={fills[b.tier]}
-              stroke={b.tier === "base" ? "#2A4475" : "#122750"}
-              strokeWidth={b.tier === "base" ? 0.8 : 1}
-              strokeLinejoin="round"
-              className={cn(
-                "transition-opacity duration-300",
-                b.n && "cursor-pointer",
-                active && active !== b.n && "opacity-60",
-              )}
-              {...(b.n ? bind(b.n) : {})}
-            />
-          ))}
+          {cabaBarrios.map((b) => {
+            const href = b.n ? hrefs.get(b.n) : undefined;
+            const shape = (
+              <path
+                key={b.name}
+                d={b.d}
+                fill={fills[b.tier]}
+                stroke={b.tier === "base" ? "#2A4475" : "#122750"}
+                strokeWidth={b.tier === "base" ? 0.8 : 1}
+                strokeLinejoin="round"
+                className={cn(
+                  "transition-opacity duration-300",
+                  b.n && "cursor-pointer",
+                  active && active !== b.n && "opacity-60",
+                )}
+                {...(b.n ? bind(b.n) : {})}
+              />
+            );
+            if (!href) return shape;
+            return (
+              <a
+                key={b.name}
+                href={href}
+                tabIndex={-1}
+                onClick={(e) => {
+                  // Clic normal: navegación de Next. Cmd/Ctrl/Shift/medio: lo maneja el browser.
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  router.push(href);
+                }}
+              >
+                {shape}
+              </a>
+            );
+          })}
           {/* Copia "levantada" del barrio activo, arriba de todo: sube, crece y proyecta sombra. */}
           {lifted ? (
             <path
