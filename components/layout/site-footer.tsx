@@ -62,7 +62,7 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <a
-                    href={site.contact.whatsappHref}
+                    href={`${site.contact.whatsappHref}?text=${encodeURIComponent(site.contact.whatsappText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Escribir por WhatsApp"
@@ -151,6 +151,16 @@ export function SiteFooter() {
                       <Mail aria-hidden="true" strokeWidth={1.75} className={iconClass} />
                       {site.contact.email}
                     </a>
+                  </li>
+                  <li className="text-[15px] font-normal text-white/70">
+                    {site.contact.suppliersNote}{" "}
+                    <a
+                      href={`${site.contact.emailHref}?subject=${encodeURIComponent("Propuesta de proveedor")}`}
+                      className="break-all underline underline-offset-2 hover:no-underline"
+                    >
+                      {site.contact.email}
+                    </a>
+                    .
                   </li>
                   <li className="flex gap-3">
                     <Clock aria-hidden="true" strokeWidth={1.75} className={iconClass} />

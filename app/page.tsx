@@ -33,7 +33,7 @@ export default function HomePage() {
         layout="centered"
         action={
           <Button
-            href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, tengo una consulta sobre la administración de nuestro consorcio.")}`}
+            href={`${site.contact.whatsappHref}?text=${encodeURIComponent(site.contact.whatsappText)}`}
             variant="secondary"
             size="lg"
           >
