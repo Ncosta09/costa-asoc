@@ -3,7 +3,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { midCtaCopy, type MidCtaVariant } from "@/content/blog-cta";
 import { site } from "@/content/site";
 
-const MENSAJE = "Hola, leí la nota del blog y queremos evaluar un cambio de administrador.";
+const MENSAJE = "Hola, leí la nota del blog. Soy propietario / del consejo de un consorcio de __ unidades y queremos evaluar un cambio de administrador.";
 
 /**
  * Pedido a mitad de nota, solo en las notas con intención de cambio (ver

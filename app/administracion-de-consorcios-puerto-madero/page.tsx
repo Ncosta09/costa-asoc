@@ -219,7 +219,7 @@ export default function PuertoMaderoPage() {
                   Pedir una propuesta sin cargo
                 </Button>
                 <Button
-                  href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, escribo por la administración de nuestro consorcio en Puerto Madero.")}`}
+                  href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, soy propietario / del consejo de un consorcio de __ unidades en Puerto Madero y quiero una propuesta de administración.")}`}
                   variant="secondary"
                   size="lg"
                 >

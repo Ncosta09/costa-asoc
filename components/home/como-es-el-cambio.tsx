@@ -98,7 +98,7 @@ export function ComoEsElCambio({
             <ArrowRight aria-hidden="true" strokeWidth={2} className="h-[18px] w-[18px]" />
           </Button>
           <Button
-            href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, quiero consultar por el cambio de administración de nuestro consorcio.")}`}
+            href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, soy propietario / del consejo de un consorcio de __ unidades y queremos consultar por el cambio de administración.")}`}
             variant="secondary"
             size="lg"
           >

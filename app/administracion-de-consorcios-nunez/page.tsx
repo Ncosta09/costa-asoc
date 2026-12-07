@@ -244,7 +244,7 @@ export default function NunezPage() {
                 <Button href="/contacto" variant="primary" size="lg">
                   Pedir una propuesta sin cargo
                 </Button>
-                <Button href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, escribo por la administración de nuestro consorcio en Núñez.")}`} variant="secondary" size="lg">
+                <Button href={`${site.contact.whatsappHref}?text=${encodeURIComponent("Hola, soy propietario / del consejo de un consorcio de __ unidades en Núñez y quiero una propuesta de administración.")}`} variant="secondary" size="lg">
                   <WhatsAppIcon className="h-4 w-4" />
                   Escribir por WhatsApp
                 </Button>

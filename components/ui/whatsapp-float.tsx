@@ -26,7 +26,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
  * cablear nada acá.
  */
 
-const MENSAJE = "Hola, escribo por la administración de nuestro consorcio.";
+const MENSAJE = site.contact.whatsappText;
 
 export function WhatsAppFloat() {
   const [pasoElHero, setPasoElHero] = useState(false);

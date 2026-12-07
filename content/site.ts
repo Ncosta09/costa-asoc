@@ -49,6 +49,11 @@ export const site = {
     emailHref: "mailto:gcosta@costa-asoc.com.ar",
     whatsapp: "11 6381-5053",
     whatsappHref: "https://wa.me/5491163815053",
+    // Mensaje precargado que pide rol, unidades y barrio: Gabriel distingue de un vistazo
+    // un consorcio de un proveedor (dic-2026: la mayoría de los WhatsApp eran proveedores).
+    whatsappText: "Hola, soy propietario / del consejo de un consorcio de __ unidades en __ (barrio) y quiero una propuesta de administración.",
+    // Canal aparte para proveedores, así no usan el WhatsApp comercial.
+    suppliersNote: "¿Sos proveedor? Mandanos tu propuesta por mail a",
   },
 
   hours: {

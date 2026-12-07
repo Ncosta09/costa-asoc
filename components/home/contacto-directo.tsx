@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { AttendedBy } from "@/components/ui/attended-by";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { site } from "@/content/site";
+import { SuppliersNote } from "@/components/contacto/direct-contact";
 
 const rows = [
   { icon: Phone, label: "Teléfono y WhatsApp", value: site.contact.phone, href: site.contact.phoneHref },
@@ -89,7 +90,7 @@ export function ContactoDirecto() {
             </ul>
 
             <div className="flex w-full flex-col gap-2.5 border-t border-cream-300 pt-5 sm:flex-row">
-              <Button href={site.contact.whatsappHref} variant="primary" size="lg">
+              <Button href={`${site.contact.whatsappHref}?text=${encodeURIComponent(site.contact.whatsappText)}`} variant="primary" size="lg">
                 Escribir por WhatsApp
                 <WhatsAppIcon className="h-[18px] w-[18px] text-current" />
               </Button>
@@ -98,6 +99,7 @@ export function ContactoDirecto() {
                 Llamar
               </Button>
             </div>
+            <SuppliersNote />
           </Reveal>
         </div>
       </Container>

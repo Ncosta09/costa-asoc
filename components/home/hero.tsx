@@ -6,9 +6,7 @@ import { HeroVideo } from "@/components/home/hero-video";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { site } from "@/content/site";
 
-const whatsappHref = `${site.contact.whatsappHref}?text=${encodeURIComponent(
-  "Hola, escribo por la administración de nuestro consorcio.",
-)}`;
+const whatsappHref = `${site.contact.whatsappHref}?text=${encodeURIComponent(site.contact.whatsappText)}`;
 
 const datos = [
   { icon: Clock, title: `Desde ${site.founded}`, body: "Trayectoria del estudio" },

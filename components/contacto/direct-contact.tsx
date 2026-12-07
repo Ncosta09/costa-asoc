@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  * claro): despliega un pedido de llamada inline; sin JS es un link a ese ancla.
  */
 
-const MENSAJE = "Hola, escribo por la administración de nuestro consorcio.";
+const MENSAJE = site.contact.whatsappText;
 
 const base =
   "inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full px-4 text-[16px] font-semibold transition-[background-color,color,transform] duration-200 ease-[var(--ease-out-soft)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface,var(--color-cream-50))] focus-visible:ring-[var(--ring,var(--color-navy-900))]";
@@ -32,13 +32,43 @@ type DirectContactProps = {
   showDetails?: boolean;
   /** Activa "Prefiero que me llamen"; es el ancla del formulario principal. */
   callbackFallbackHref?: string;
+  /** Línea "¿Sos proveedor?" que deriva a los proveedores al mail. */
+  showSuppliersNote?: boolean;
   className?: string;
 };
+
+export function SuppliersNote({
+  tone = "light",
+  className,
+}: {
+  tone?: keyof typeof tones;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        "mt-2 text-[13px] leading-snug",
+        tone === "dark" ? "text-cream-100/75" : "text-ink-700",
+        className,
+      )}
+    >
+      {site.contact.suppliersNote}{" "}
+      <a
+        href={`${site.contact.emailHref}?subject=${encodeURIComponent("Propuesta de proveedor")}`}
+        className="underline underline-offset-2 hover:no-underline"
+      >
+        {site.contact.email}
+      </a>
+      .
+    </p>
+  );
+}
 
 export function DirectContact({
   tone = "light",
   showDetails = true,
   callbackFallbackHref,
+  showSuppliersNote = true,
   className,
 }: DirectContactProps) {
   return (
@@ -71,6 +101,7 @@ export function DirectContact({
           {site.contact.phone} · {site.hours.label}
         </p>
       ) : null}
+      {showSuppliersNote ? <SuppliersNote tone={tone} /> : null}
     </div>
   );
 }
