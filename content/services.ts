@@ -107,7 +107,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         title: "Cumplimiento legal, laboral e impositivo",
         description:
-          "Seguimiento de obligaciones ante GCBA, AFIP, ANSES y registros profesionales. Resguardo documental ordenado.",
+          "Seguimiento de obligaciones ante GCBA, ARCA, ANSES y registros profesionales. Resguardo documental ordenado.",
         icon: Scale,
       },
     ],
@@ -178,7 +178,7 @@ export const coreServices: CoreService[] = [
     includes: [
       "Liquidación de haberes, aportes y recibos",
       "Cumplimiento laboral, impositivo y previsional",
-      "Gestión ante GCBA, AFIP y ANSES",
+      "Gestión ante GCBA, ARCA y ANSES",
       "Resguardo documental ordenado",
     ],
     icon: Users,
