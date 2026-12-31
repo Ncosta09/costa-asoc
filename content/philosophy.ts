@@ -56,12 +56,12 @@ export const howWeWork = [
     step: "03",
     title: "Período de evaluación",
     body:
-      "Trabajamos sin penalidades durante los primeros meses. Si la propuesta no responde a las expectativas, el cambio es ágil.",
+      "Trabajamos en conjunto y de forma coordinada con el consejo de administración durante los primeros seis meses, para conocer las metodologías y formas a las que están acostumbrados los consorcistas y trabajar de la mejor manera.",
   },
   {
     step: "04",
     title: "Administración continua",
     body:
-      "Operación diaria, reportes mensuales, asambleas y guardia activa. Revisiones formales cada seis meses con el consejo.",
+      "Operación diaria, reportes mensuales, asambleas y guardia activa. Revisiones periódicas con el consejo.",
   },
 ] as const;

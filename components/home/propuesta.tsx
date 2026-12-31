@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/contacto/contact-form";
 import { cn } from "@/lib/utils";
 
 /**
- * Sello circular "Propuesta sin cargo · Sin penalidades" (Figma: 168px, celeste con
+ * Sello circular "Propuesta sin cargo · Sin compromiso" (Figma: 168px, celeste con
  * flecha navy al centro). Texto sobre <textPath>: decorativo, lo mismo está escrito
  * en el párrafo de al lado.
  */
@@ -21,7 +21,7 @@ function Sello({ className }: { className?: string }) {
         <g className="origin-center motion-safe:animate-[sello-spin_22s_linear_infinite] [transform-box:view-box]">
         <text fontSize="13" fontWeight="700" fill="#122750" dominantBaseline="central">
           <textPath href="#sello-circulo" startOffset="0" textLength="396" lengthAdjust="spacing">
-            PROPUESTA SIN CARGO · SIN PENALIDADES ·
+            PROPUESTA SIN CARGO · SIN COMPROMISO ·
           </textPath>
         </text>
         </g>
@@ -49,7 +49,7 @@ export function Propuesta() {
                 </h2>
                 <p className="text-[16px] leading-[1.7] text-ink-900 sm:text-[18px]">
                   Coordinamos una reunión sin compromiso para conocer las necesidades del consorcio y
-                  presentar una propuesta a medida. Ofrecemos período de evaluación sin penalidades.
+                  presentar una propuesta a medida. Los primeros seis meses trabajamos en conjunto con el consejo.
                 </p>
               </div>
               <Sello className="hidden lg:block" />

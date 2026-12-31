@@ -64,8 +64,8 @@ export default function ServiciosPage() {
                   "Cómo trabajamos" quedaban inclickeables. En mobile el botón baja al
                   formulario de esta misma página (sin ir a /contacto); en desktop el
                   formulario ya está a la derecha, así que el lugar lo toman WhatsApp y
-                  teléfono. La línea del período de evaluación va pegada al botón: es
-                  la respuesta al miedo principal del que quiere cambiar. */}
+                  teléfono. La línea de la reunión sin compromiso va pegada al
+                  botón para bajar la barrera del primer contacto. */}
               <div className="mt-7 sm:mt-8">
                 <Button
                   href="#pedir-propuesta"
@@ -82,7 +82,7 @@ export default function ServiciosPage() {
                     strokeWidth={1.75}
                     className="h-4 w-4 shrink-0 text-terra-700"
                   />
-                  Período de evaluación sin penalidades.
+                  Primera reunión sin compromiso.
                 </p>
               </div>
 

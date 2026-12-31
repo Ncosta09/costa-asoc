@@ -82,11 +82,6 @@ export function ComoEsElCambio({
                       {step.title}
                     </h3>
                     <p className="text-[16px] leading-[1.6] text-ink-900/85">{step.body}</p>
-                    {i === 2 ? (
-                      <span className="rounded-full bg-navy-200 px-3 py-[5px] text-[14px] font-semibold text-navy-900">
-                        Sin penalidades
-                      </span>
-                    ) : null}
                   </div>
                 </Reveal>
               </li>

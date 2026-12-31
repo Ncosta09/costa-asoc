@@ -65,7 +65,7 @@ export function Hero() {
 
             <p className="flex items-center gap-2 text-[15px] text-white/88">
               <Check aria-hidden="true" strokeWidth={2} className="h-[18px] w-[18px]" />
-              Período de evaluación sin penalidades
+              Primera reunión sin compromiso
             </p>
           </div>
         </Container>

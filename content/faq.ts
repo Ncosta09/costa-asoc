@@ -18,7 +18,7 @@ export const servicesFaq: FaqItem[] = [
   {
     question: "¿Cómo es el cambio desde nuestro administrador actual?",
     answer:
-      "El cambio lo decide la asamblea y no interrumpe la operación del edificio si se hace en paralelo. Recibimos la documentación (libros, cuentas, personal, seguros), hacemos un diagnóstico inicial y arrancamos sin que los propietarios perciban cortes. Ofrecemos un período de evaluación sin penalidades.",
+      "El cambio lo decide la asamblea y no interrumpe la operación del edificio si se hace en paralelo. Recibimos la documentación (libros, cuentas, personal, seguros), hacemos un diagnóstico inicial y arrancamos sin que los propietarios perciban cortes. Durante los primeros seis meses trabajamos de forma coordinada con el consejo de administración.",
   },
   {
     question: "¿Administran edificios corporativos y torres de oficinas?",
