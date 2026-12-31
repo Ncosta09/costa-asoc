@@ -37,9 +37,13 @@ export const servicesFaq: FaqItem[] = [
   },
 ];
 
-// FAQ corta de /propuesta (landing de Ads): las mismas respuestas de /servicios,
-// en el orden de las objeciones de quien está por cambiar de administrador.
-export const propuestaFaq: FaqItem[] = [2, 1, 0, 3].map((i) => servicesFaq[i]!);
+// Honorarios: sale de los pasos 01 y 02 de `howWeWork` (content/philosophy.ts).
+// La usan las landings de Ads (content/propuesta.ts).
+export const honorariosFaq: FaqItem = {
+  question: "¿Cómo se definen los honorarios?",
+  answer:
+    "Según el tamaño y la complejidad del edificio. Los presentamos junto con el plan de trabajo en la propuesta, que no tiene cargo, después de una primera reunión con el consejo de administración.",
+};
 
 // FAQ de la home (subset de dudas de alta frecuencia, también con potencial de snippet).
 export const homeFaq: FaqItem[] = [

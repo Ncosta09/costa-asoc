@@ -17,10 +17,12 @@ const icons = [Users, ClipboardList, ShieldCheck, ChartColumn];
 export function ComoEsElCambio({
   id,
   ctaHref = "/contacto",
+  title = "Cuatro pasos hasta operar el consorcio",
 }: {
   id?: string;
   /** En la landing de Ads apunta al formulario de la misma página. */
   ctaHref?: string;
+  title?: string;
 } = {}) {
   return (
     <section id={id} className="scroll-mt-header bg-cream-100 py-20 sm:py-24 lg:py-[120px]">
@@ -30,7 +32,7 @@ export function ComoEsElCambio({
             <div className="flex flex-col items-start gap-6">
               <Eyebrow>Cómo es el cambio</Eyebrow>
               <h2 className={cn(sectionTitle, "max-w-[620px] text-navy-900")}>
-                Cuatro pasos hasta operar el consorcio
+                {title}
               </h2>
             </div>
             <p className="max-w-[480px] text-[16px] leading-[1.7] text-ink-900 sm:text-[18px]">
