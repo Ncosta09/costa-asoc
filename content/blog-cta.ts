@@ -21,11 +21,11 @@ export const midCtaBySlug: Record<string, MidCtaVariant> = {
 export const midCtaCopy: Record<MidCtaVariant, { title: string; body: string }> = {
   cambio: {
     title: "¿Están evaluando cambiar de administrador?",
-    body: "Les explicamos cómo es el traspaso, paso a paso, y ofrecemos un período de evaluación sin penalidades.",
+    body: "Les explicamos cómo es el traspaso, paso a paso, y cómo trabajamos en conjunto con el consejo durante los primeros seis meses.",
   },
   control: {
     title: "¿El administrador actual no les rinde cuentas como debería?",
-    body: "Coordinamos una reunión sin cargo para mirar la situación del consorcio. Si deciden cambiar, les explicamos cómo es el traspaso y ofrecemos un período de evaluación sin penalidades.",
+    body: "Coordinamos una reunión sin cargo para mirar la situación del consorcio. Si deciden cambiar, les explicamos cómo es el traspaso y cómo trabajamos en conjunto con el consejo durante los primeros seis meses.",
   },
 };
 

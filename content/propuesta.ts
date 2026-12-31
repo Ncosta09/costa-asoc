@@ -50,10 +50,10 @@ export const propuestaVariants = {
     path: "/propuesta",
     metaTitle: "Administración de consorcios en CABA",
     metaDescription:
-      "Administración de consorcios en CABA con un Contador Público al frente. Cuentas a nombre del consorcio y período de evaluación sin penalidades.",
+      "Administración de consorcios en CABA con un Contador Público al frente. Cuentas a nombre del consorcio, rendición clara y propuesta sin cargo.",
     eyebrow: `Estudio contable · Desde ${site.founded}`,
     h1: "Administración de consorcios en CABA",
-    lede: "Un estudio contable con un Contador Público al frente: cuentas a nombre del consorcio, rendición clara y período de evaluación sin penalidades.",
+    lede: "Un estudio contable con un Contador Público al frente: cuentas a nombre del consorcio, rendición clara y trabajo coordinado con el consejo.",
     sections: ["incluye", "zonas", "cambio"],
     faq: [cuentasFaq, cambioFaq, honorariosFaq, solicitarFaq],
   },
@@ -61,10 +61,10 @@ export const propuestaVariants = {
     path: "/propuesta/administrador-de-consorcios",
     metaTitle: "Administrador de consorcios en CABA",
     metaDescription:
-      "¿Buscan administrador de consorcios en CABA? Estudio contable con un Contador Público al frente. Cuentas a nombre del consorcio y evaluación sin penalidades.",
+      "¿Buscan administrador de consorcios en CABA? Estudio contable con un Contador Público al frente. Cuentas a nombre del consorcio y propuesta sin cargo.",
     eyebrow: "Para consejos y propietarios",
     h1: "¿Buscan administrador de consorcios en CABA?",
-    lede: "Un estudio contable para consorcios que quieren cambiar de administrador. Con un Contador Público al frente, cuentas a nombre del consorcio y período de evaluación sin penalidades.",
+    lede: "Un estudio contable para consorcios que quieren cambiar de administrador. Con un Contador Público al frente, cuentas a nombre del consorcio y trabajo coordinado con el consejo.",
     sections: ["cambio", "incluye", "zonas"],
     cambioTitle: "Cambiar de administrador en cuatro pasos",
     faq: [

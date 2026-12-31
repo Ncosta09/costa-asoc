@@ -146,7 +146,7 @@ export function PropuestaLanding({ variant }: { variant: PropuestaVariant }) {
                     strokeWidth={1.75}
                     className="mt-px h-4 w-4 shrink-0 text-terra-700"
                   />
-                  Propuesta sin cargo. Período de evaluación sin penalidades.
+                  Propuesta sin cargo y primera reunión sin compromiso.
                 </p>
                 <ContactForm variant="quick" source="propuesta" className="mt-5" />
               </div>
